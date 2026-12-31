@@ -1,0 +1,73 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block bodyAttrs %} class="page-tools"{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/css/components/featured-tools.css">
+  <link rel="stylesheet" href="/css/pages/tools-page.css">
+{% endblock %}
+
+{% block content %}
+<main class="tools-page">
+  <div class="tools-page__inner">
+    <header class="tools-page__hero">
+      <div class="tools-hero__greeting">
+        <svg class="tools-hero__greeting-arrow" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+          <path d="M4 32C7 20 14 14 23 13" stroke="#5b3ec8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M36 27L52 14M52 14L40 12M52 14L50 26" stroke="#5b3ec8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="tools-hero__greeting-text">
+          Pick a
+          <span class="tools-hero__there">
+            tool!
+            <svg class="tools-hero__there-line" viewBox="0 0 90 12" fill="none" aria-hidden="true">
+              <path d="M3 8C26 4 58 3 87 6" stroke="#6a48d7" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <svg class="tools-hero__greeting-burst" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+          <path d="M4 8L24 3M7 17L30 16M5 25L22 29" stroke="#6a48d7" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="tools-hero__title">
+        <span class="tools-hero__title-dark">All </span><span class="tools-hero__title-accent">Tools<svg class="tools-hero__crown" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+            <path d="M8 38L12 16L24 27L34 10L44 27L56 16L52 38Z" stroke="#6946d6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M10 44H50" stroke="#6946d6" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="11" cy="12" r="2.6" fill="#6946d6"/>
+            <circle cx="34" cy="6" r="2.8" fill="#6946d6"/>
+            <circle cx="57" cy="12" r="2.6" fill="#6946d6"/>
+          </svg><svg class="tools-hero__swash" viewBox="0 0 260 36" fill="none" aria-hidden="true">
+            <path d="M6 18C74 7 170 6 246 11C254 11.5 252 15 244 16L176 28C171 29 172 24 179 20L198 11" stroke="#6b48d9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg></span>
+      </h1>
+
+      <div class="tools-hero__subtitle">
+        <svg class="tools-hero__rocket" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M37 11C31 11 23 14 18 20L11 22L16 28L20 32L26 37L28 30C34 25 37 17 37 11Z" stroke="#6d4ad8" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="27" cy="21" r="3" stroke="#6d4ad8" stroke-width="2.2"/>
+          <path d="M14 34L8 40M19 37L14 42M11 29L6 34" stroke="#6d4ad8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <p class="tools-hero__desc">
+          Handpicked lightweight utilities<br>
+          built to make your workflow
+          <strong class="tools-hero__highlight">
+            easier and faster.
+            <svg class="tools-hero__highlight-line" viewBox="0 0 180 12" fill="none" aria-hidden="true">
+              <path d="M3 8C54 4 124 3 177 6" stroke="#7c57e3" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </strong>
+        </p>
+      </div>
+    </header>
+
+    <section class="tools-page__grid" aria-label="All developer tools">
+      {% for tool in tools %}
+        {% include "components/tool-card.njk" %}
+      {% endfor %}
+    </section>
+  </div>
+</main>
+{% endblock %}

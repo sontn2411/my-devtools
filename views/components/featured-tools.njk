@@ -1,0 +1,64 @@
+<section class="featured-tools" id="featured-tools" aria-labelledby="featured-tools-heading">
+  <div class="featured-tools__inner">
+    <div class="featured-tools__intro">
+      <div class="featured-tools__intro-copy">
+        <div class="featured-tools__eyebrow">
+          <svg class="featured-tools__sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+          </svg>
+          <span>Featured Tools</span>
+        </div>
+
+        <h2 id="featured-tools-heading" class="featured-tools__title">
+          Quick Access<br>to My Favorite Tools
+        </h2>
+
+        <svg class="featured-tools__zigzag" viewBox="0 0 180 24" fill="none" aria-hidden="true">
+          <path d="M4 14L64 6L46 18L142 9L122 19L176 13" stroke="#8b63ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <p class="featured-tools__desc">
+          Powerful tools, simple interface,<br>just for you.
+        </p>
+      </div>
+
+      <div class="featured-tools__controls">
+        <div class="featured-tools__nav-btns" data-featured-controls>
+          <button
+            type="button"
+            class="featured-tools__nav-btn"
+            data-featured-prev
+            aria-label="Previous tool"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="featured-tools__nav-btn"
+            data-featured-next
+            aria-label="Next tool"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <svg class="featured-tools__arrow" viewBox="0 0 88 32" fill="none" aria-hidden="true">
+          <path d="M4 6C24 24 54 27 80 17" stroke="#9674f7" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M70 11L82 16.5L74 26" stroke="#9674f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="featured-slider">
+      <div class="featured-slider__track" data-featured-track>
+        {% for tool in featuredTools %}
+          {% include "components/tool-card.njk" %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block bodyAttrs %} class="page-inner"{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/css/pages/inner-page.css">
+{% endblock %}
+
+{% block content %}
+<main class="inner-page">
+  <header class="inner-page__header">
+    <span class="inner-page__eyebrow">Behind My DevTool</span>
+    <h1 class="inner-page__title">About <span class="inner-page__accent">Me</span></h1>
+    <p class="inner-page__subtitle">
+      A personal workspace for clean, distraction-free developer utilities crafted for speed and simplicity.
+    </p>
+  </header>
+
+  <section class="about-card">
+    <p class="about-card__lead">
+      <strong>My DevTool</strong> was built with a simple goal: keep everyday formatting, encoding, and inspection
+      utilities in one fast, pleasant place without clutter or ads.
+    </p>
+
+    <div class="about-card__stack">
+      <h2 class="about-card__heading">Tech Stack</h2>
+      <ul class="tech-tags">
+        <li class="tech-tag">Node.js (ESM)</li>
+        <li class="tech-tag">Express.js</li>
+        <li class="tech-tag">Nunjucks (.njk)</li>
+        <li class="tech-tag">Vanilla CSS &amp; JS</li>
+      </ul>
+    </div>
+
+    <div class="about-card__actions">
+      <a class="inner-btn inner-btn--primary" href="/tools">Explore All Tools</a>
+      <a class="inner-btn inner-btn--ghost" href="/">Back to Home</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

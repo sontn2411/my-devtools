@@ -1,0 +1,146 @@
+<div class="rbg" data-rbg>
+  <div class="rbg-model-bar" data-rbg-model-bar>
+    <span class="rbg-model-label">Model Quality</span>
+    <div class="rbg-model-group" role="group" aria-label="AI model quality">
+      <button type="button" class="rbg-model-btn is-active" data-rbg-model="isnet_quint8" aria-pressed="true">
+        Fast (~40MB)
+      </button>
+      <button type="button" class="rbg-model-btn" data-rbg-model="isnet_fp16" aria-pressed="false">
+        Quality (~80MB)
+      </button>
+    </div>
+  </div>
+
+  <label class="rbg-dropzone" data-rbg-dropzone for="rbg-file-input">
+    <input
+      id="rbg-file-input"
+      class="rbg-dropzone__input"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      data-rbg-input
+    >
+    <div class="rbg-dropzone__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="rbg-dropzone__title">Drop your image here or click to browse</p>
+    <p class="rbg-dropzone__hint">
+      Drag &amp; drop, browse files, or press <code>Ctrl+V</code> to paste
+    </p>
+    <div class="rbg-dropzone__chips" aria-hidden="true">
+      <span class="rbg-dropzone__chip">PNG &middot; JPG &middot; WebP</span>
+      <span class="rbg-dropzone__chip">100% Local AI</span>
+      <span class="rbg-dropzone__chip">Cached in Browser</span>
+    </div>
+  </label>
+
+  <div class="rbg-loading" data-rbg-loading role="status" aria-live="polite" hidden>
+    <div class="rbg-loading__spinner" aria-hidden="true">
+      <span class="rbg-loading__ring"></span>
+      <svg class="rbg-loading__sparkle" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+      </svg>
+    </div>
+    <p class="rbg-loading__title" data-rbg-loading-title>Preparing AI model...</p>
+    <p class="rbg-loading__desc" data-rbg-loading-percent>0% &bull; First run downloads and caches the model locally</p>
+    <div class="rbg-loading__bar" aria-hidden="true">
+      <span class="rbg-loading__bar-fill" data-rbg-progress-fill style="width: 8%;"></span>
+    </div>
+  </div>
+
+  <div class="rbg-status" data-rbg-status role="status" aria-live="polite" hidden></div>
+
+  <div class="rbg-result" data-rbg-result hidden>
+    <div class="rbg-toolbar">
+      <div class="rbg-tabs" role="tablist" aria-label="Preview mode">
+        <button type="button" class="rbg-tab is-active" data-rbg-mode="compare" role="tab" aria-selected="true">Compare</button>
+        <button type="button" class="rbg-tab" data-rbg-mode="cutout" role="tab" aria-selected="false">Cutout</button>
+        <button type="button" class="rbg-tab" data-rbg-mode="original" role="tab" aria-selected="false">Original</button>
+      </div>
+
+      <div class="rbg-format-wrap">
+        <span class="rbg-format-label">Format</span>
+        <div class="rbg-format-group" role="group" aria-label="Output format">
+          <button type="button" class="rbg-format-btn is-active" data-rbg-format="image/png" aria-pressed="true">PNG</button>
+          <button type="button" class="rbg-format-btn" data-rbg-format="image/webp" aria-pressed="false">WebP</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rbg-bg-bar">
+      <span class="rbg-format-label">Background</span>
+      <div class="rbg-bg-swatches" role="group" aria-label="Output background color">
+        <button
+          type="button"
+          class="rbg-bg-swatch rbg-bg-swatch--transparent is-active"
+          data-rbg-bg="transparent"
+          aria-pressed="true"
+          title="Transparent"
+          aria-label="Transparent background"
+        ></button>
+        <button
+          type="button"
+          class="rbg-bg-swatch rbg-bg-swatch--white"
+          data-rbg-bg="#ffffff"
+          aria-pressed="false"
+          title="White"
+          aria-label="White background"
+        ></button>
+        <button
+          type="button"
+          class="rbg-bg-swatch rbg-bg-swatch--dark"
+          data-rbg-bg="#0f172a"
+          aria-pressed="false"
+          title="Dark"
+          aria-label="Dark background"
+        ></button>
+        <label class="rbg-bg-picker" title="Custom color">
+          <input type="color" value="#ede9fe" data-rbg-bg-color aria-label="Custom background color">
+          <span>Custom</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="rbg-compare" data-rbg-compare style="--split: 50%;">
+      <img class="rbg-compare__img rbg-compare__img--cutout" data-rbg-cutout alt="Image with background removed">
+      <img class="rbg-compare__img rbg-compare__img--original" data-rbg-original alt="Original image">
+      <div class="rbg-compare__divider" aria-hidden="true">
+        <span class="rbg-compare__handle">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <span class="rbg-compare__badge rbg-compare__badge--left">Original</span>
+      <span class="rbg-compare__badge rbg-compare__badge--right">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"/>
+        </svg>
+        <span>Cutout</span>
+      </span>
+      <input
+        type="range"
+        class="rbg-compare__range"
+        min="0"
+        max="100"
+        value="50"
+        data-rbg-range
+        aria-label="Compare original and cutout image"
+      >
+    </div>
+
+    <div class="rbg-actions">
+      <a class="rbg-btn rbg-btn--primary" data-rbg-download download="image-nobg.png" href="#">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Download Image</span>
+      </a>
+      <button type="button" class="rbg-btn rbg-btn--ghost" data-rbg-reset>
+        Upload Another
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import nunjucks from 'nunjucks';
+import indexRouter from './routes/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const viewsDir = path.join(__dirname, '..', 'views');
+const publicDir = path.join(__dirname, '..', 'public');
+const gwrVendorDir = path.join(
+  __dirname,
+  '..',
+  'node_modules',
+  '@pilio',
+  'gemini-watermark-remover',
+  'src'
+);
+
+const app = express();
+
+nunjucks.configure(viewsDir, {
+  autoescape: true,
+  express: app,
+  noCache: process.env.NODE_ENV !== 'production',
+});
+app.set('view engine', 'njk');
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(publicDir));
+app.use('/vendor/gemini-watermark-remover', express.static(gwrVendorDir));
+
+app.use((req, res, next) => {
+  res.locals.currentPath = req.path;
+  next();
+});
+
+app.use('/', indexRouter);
+
+app.use((req, res) => {
+  res.status(404).render('errors/404.njk', {
+    title: '404 - Không tìm thấy trang',
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('errors/500.njk', {
+    title: '500 - Lỗi hệ thống',
+  });
+});
+
+export default app;

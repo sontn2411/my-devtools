@@ -1,0 +1,116 @@
+.site-footer {
+  position: relative;
+  width: 100%;
+  min-height: clamp(95px, 9vw, 135px);
+  margin-top: auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-footer__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.site-footer__credit {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #362e54;
+}
+
+.site-footer__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  white-space: nowrap;
+}
+
+.site-footer__heart {
+  width: 1rem;
+  height: 1rem;
+  color: #ef476f;
+  flex-shrink: 0;
+}
+
+.site-footer__line {
+  flex: 1;
+  height: 1.5px;
+  max-width: 140px;
+  border-radius: 999px;
+}
+
+.site-footer__line--left {
+  background: linear-gradient(90deg, rgba(124, 82, 244, 0) 0%, rgba(124, 82, 244, 0.55) 100%);
+}
+
+.site-footer__line--right {
+  background: linear-gradient(270deg, rgba(124, 82, 244, 0) 0%, rgba(124, 82, 244, 0.55) 100%);
+}
+
+.site-footer__art {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  height: clamp(75px, 8.5vw, 128px);
+  width: auto;
+  max-width: 42%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-footer__art--left {
+  left: 0;
+  object-position: left bottom;
+}
+
+.site-footer__art--right {
+  right: 0;
+  object-position: right bottom;
+}
+
+@media (max-width: 1024px) {
+  .site-footer {
+    min-height: 95px;
+  }
+
+  .site-footer__art {
+    height: clamp(65px, 10vw, 95px);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    min-height: 76px;
+  }
+
+  .site-footer__content {
+    padding: 1rem;
+  }
+
+  .site-footer__credit {
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .site-footer__line {
+    max-width: 72px;
+  }
+
+  .site-footer__art {
+    height: clamp(48px, 13vw, 72px);
+    max-width: 46%;
+  }
+}

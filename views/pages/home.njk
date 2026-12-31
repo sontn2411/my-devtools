@@ -1,0 +1,19 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block bodyAttrs %} class="page-home"{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/css/components/hero.css">
+  <link rel="stylesheet" href="/css/components/featured-tools.css">
+{% endblock %}
+
+{% block content %}
+  {% include "components/hero.njk" %}
+  {% include "components/featured-tools.njk" %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="/js/featured-slider.js" defer></script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block bodyAttrs %} class="page-tool-detail"{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/css/pages/tool-detail.css">
+  {% if tool.slug == 'gemini-watermark-remover' %}
+    <link rel="stylesheet" href="/css/tools/gemini-watermark-remover.css">
+  {% elif tool.slug == 'remove-background' %}
+    <link rel="stylesheet" href="/css/tools/remove-background.css">
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<main class="tool-detail">
+  <div class="tool-detail__inner">
+    <aside class="tool-detail__info">
+      <a class="tool-detail__back" href="/tools">
+        <span class="tool-detail__back-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M13 10H6m0 0l3.5-3.5M6 10l3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Back to All Tools</span>
+      </a>
+
+      <span class="tool-detail__category">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="9" cy="9.5" r="1.5" fill="currentColor"/>
+          <path d="M6 17l4.2-4.5a1 1 0 0 1 1.4 0L14 15l2-2a1 1 0 0 1 1.4 0L19 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ tool.category }}</span>
+      </span>
+
+      {% set titleWords = tool.title.split(' ') %}
+      <h1 class="tool-detail__title">
+        <span class="tool-detail__title-first">{{ titleWords[0] }}<svg class="tool-detail__sparks" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M8 22L17 6M14 27L31 19M15 35L30 34" stroke="#7c52f4" stroke-width="3.2" stroke-linecap="round"/>
+          </svg></span>{% if titleWords.length > 1 %}<br>{{ titleWords.slice(1).join(' ') }}{% endif %}
+      </h1>
+
+      <p class="tool-detail__desc">{{ tool.description }}</p>
+
+      {% if tool.highlights and tool.highlights.length %}
+        <ul class="tool-detail__highlights">
+          {% for item in tool.highlights %}
+            <li class="tool-detail__highlight-item">
+              <span class="tool-detail__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M4.2 8.3l2.4 2.4 5.2-5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </aside>
+
+    <section class="tool-workspace" data-tool-slug="{{ tool.slug }}" aria-label="{{ tool.title }} workspace">
+      {% if tool.slug == 'gemini-watermark-remover' %}
+        {% include "components/tools/gemini-watermark-remover.njk" %}
+      {% elif tool.slug == 'remove-background' %}
+        {% include "components/tools/remove-background.njk" %}
+      {% else %}
+        {# Tool content sẽ thêm vào sau #}
+        <div class="tool-workspace__placeholder">
+          <p class="tool-workspace__placeholder-title">{{ tool.title }} Workspace</p>
+          <p class="tool-workspace__placeholder-desc">Giao diện sử dụng công cụ sẽ được thêm vào đây.</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  {% if tool.slug == 'gemini-watermark-remover' %}
+    <script type="module" src="/js/tools/gemini-watermark-remover.js"></script>
+  {% elif tool.slug == 'remove-background' %}
+    <script type="module" src="/js/tools/remove-background.js"></script>
+  {% endif %}
+{% endblock %}
