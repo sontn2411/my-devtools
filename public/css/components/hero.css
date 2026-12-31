@@ -1,3 +1,7 @@
+body.page-home {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 52%, #ffffff 100%);
+}
+
 .home-hero {
   position: relative;
   min-height: 100vh;
@@ -5,22 +9,20 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background-image: url('/images/bg-home.webp');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-}
-
-.home-hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 64px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .home-hero__text {
@@ -35,9 +37,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-family: 'Playpen Sans', cursive;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.65vw, 1.45rem);
   color: #553ca8;
   transform: rotate(-7deg);
   transform-origin: left center;
@@ -72,7 +74,7 @@
 
 .home-hero__title {
   margin: 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.8rem, 5.4vw, 5.2rem);
   line-height: 1.05;

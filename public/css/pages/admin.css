@@ -48,7 +48,7 @@ body.page-admin {
 
 .admin-card__title {
   margin: 0 0 0.35rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.75rem;
   color: #16103a;
@@ -192,7 +192,7 @@ body.page-admin {
 
 .admin-topbar__title {
   margin: 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.35rem;
   color: #16103a;
 }
@@ -232,7 +232,7 @@ body.page-admin {
 }
 
 .admin-stat-card__value {
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.3rem;
   color: #16103a;
 }
@@ -247,7 +247,7 @@ body.page-admin {
 
 .admin-workspace__title {
   margin: 0 0 0.5rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.25rem;
   color: #16103a;
 }

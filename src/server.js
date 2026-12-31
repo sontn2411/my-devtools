@@ -1,11 +1,13 @@
 import 'dotenv/config';
 import app from './app.js';
 import { closePool } from './config/db.js';
+import { warmSkillsCache } from './services/aiSkillsService.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 
 const server = app.listen(PORT, () => {
   console.log(`Server đang chạy tại http://localhost:${PORT}`);
+  warmSkillsCache();
 });
 
 const shutdown = async (signal) => {

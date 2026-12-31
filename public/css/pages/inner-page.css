@@ -34,7 +34,7 @@ body.page-inner {
 
 .inner-page__title {
   margin: 0 0 0.75rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.2rem, 4.2vw, 3.3rem);
   line-height: 1.1;
@@ -111,7 +111,7 @@ body.page-inner {
 
 .tool-card__title {
   margin: 0 0 0.5rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.25rem;
   color: #1b1433;
 }

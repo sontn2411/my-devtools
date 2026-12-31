@@ -1,7 +1,17 @@
 import crypto from 'node:crypto';
-import { getPool, query } from '../config/db.js';
+import { execute, isDbConfigured, query } from '../config/db.js';
+
+const SKILLS_CACHE_TTL_MS = 60 * 1000;
 
 let tableInitPromise = null;
+let cachedAllSkills = null;
+let cachedAt = 0;
+let inFlightListPromise = null;
+
+function invalidateSkillsCache() {
+  cachedAllSkills = null;
+  cachedAt = 0;
+}
 
 /**
  * Ensures the `ai_skills` table exists in the configured MySQL/TiDB database.
@@ -9,7 +19,7 @@ let tableInitPromise = null;
 export async function ensureAiSkillsTable() {
   if (!tableInitPromise) {
     tableInitPromise = (async () => {
-      await getPool().execute(`
+      await execute(`
         CREATE TABLE IF NOT EXISTS ai_skills (
           id INT AUTO_INCREMENT PRIMARY KEY,
           slug VARCHAR(191) NOT NULL UNIQUE,
@@ -93,19 +103,52 @@ export function validateSkillInput(raw = {}) {
 }
 
 export async function listSkills({ q = '', category = '' } = {}) {
+  const trimmedQ = typeof q === 'string' ? q.trim() : '';
+  const trimmedCat = typeof category === 'string' ? category.trim() : '';
+  const isUnfiltered = !trimmedQ && (!trimmedCat || trimmedCat.toLowerCase() === 'all');
+
+  if (isUnfiltered) {
+    if (cachedAllSkills && Date.now() - cachedAt < SKILLS_CACHE_TTL_MS) {
+      return cachedAllSkills;
+    }
+
+    if (!inFlightListPromise) {
+      inFlightListPromise = (async () => {
+        await ensureAiSkillsTable();
+        const rows = await query(
+          `SELECT id, slug, name, category, summary, install_command, docs, tags, source_url, created_at, updated_at
+           FROM ai_skills
+           ORDER BY updated_at DESC, id DESC`
+        );
+        cachedAllSkills = rows;
+        cachedAt = Date.now();
+        return rows;
+      })().finally(() => {
+        inFlightListPromise = null;
+      });
+    }
+
+    try {
+      return await inFlightListPromise;
+    } catch (err) {
+      if (cachedAllSkills) {
+        return cachedAllSkills;
+      }
+      throw err;
+    }
+  }
+
   await ensureAiSkillsTable();
 
   const conditions = [];
   const params = [];
 
-  const trimmedQ = typeof q === 'string' ? q.trim() : '';
   if (trimmedQ) {
     const pattern = `%${trimmedQ}%`;
     conditions.push('(name LIKE ? OR summary LIKE ? OR tags LIKE ? OR install_command LIKE ?)');
     params.push(pattern, pattern, pattern, pattern);
   }
 
-  const trimmedCat = typeof category === 'string' ? category.trim() : '';
   if (trimmedCat && trimmedCat.toLowerCase() !== 'all') {
     conditions.push('category = ?');
     params.push(trimmedCat);
@@ -119,6 +162,19 @@ export async function listSkills({ q = '', category = '' } = {}) {
      ORDER BY updated_at DESC, id DESC`,
     params
   );
+}
+
+/**
+ * Warms the DB pool and skills cache in the background without blocking callers.
+ */
+export function warmSkillsCache() {
+  if (!isDbConfigured()) return;
+  if (cachedAllSkills && Date.now() - cachedAt < SKILLS_CACHE_TTL_MS) return;
+  if (inFlightListPromise) return;
+
+  listSkills().catch((err) => {
+    console.warn('[AI Agents] Background DB warm-up skipped:', err.message);
+  });
 }
 
 export async function getSkillById(id) {
@@ -136,7 +192,7 @@ export async function getSkillById(id) {
 export async function createSkill(input) {
   await ensureAiSkillsTable();
   const slug = buildSlug(input.name);
-  const [result] = await getPool().execute(
+  const [result] = await execute(
     `INSERT INTO ai_skills (slug, name, category, summary, install_command, docs, tags, source_url)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
@@ -150,12 +206,13 @@ export async function createSkill(input) {
       input.source_url,
     ]
   );
+  invalidateSkillsCache();
   return getSkillById(result.insertId);
 }
 
 export async function updateSkill(id, input) {
   await ensureAiSkillsTable();
-  const [result] = await getPool().execute(
+  const [result] = await execute(
     `UPDATE ai_skills
      SET name = ?, category = ?, summary = ?, install_command = ?, docs = ?, tags = ?, source_url = ?
      WHERE id = ?`,
@@ -173,11 +230,15 @@ export async function updateSkill(id, input) {
   if (!result.affectedRows) {
     return null;
   }
+  invalidateSkillsCache();
   return getSkillById(id);
 }
 
 export async function deleteSkill(id) {
   await ensureAiSkillsTable();
-  const [result] = await getPool().execute('DELETE FROM ai_skills WHERE id = ?', [id]);
+  const [result] = await execute('DELETE FROM ai_skills WHERE id = ?', [id]);
+  if (result.affectedRows > 0) {
+    invalidateSkillsCache();
+  }
   return result.affectedRows > 0;
 }

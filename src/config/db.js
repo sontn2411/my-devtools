@@ -28,8 +28,11 @@ function buildPoolConfig() {
   const baseOptions = {
     waitForConnections: true,
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT) || 10,
+    maxIdle: 4,
+    idleTimeout: 60000,
     queueLimit: 0,
     enableKeepAlive: true,
+    keepAliveInitialDelay: 10000,
     connectTimeout: 10000,
     ssl,
   };
@@ -71,11 +74,45 @@ export function getPool() {
   return pool;
 }
 
+const RETRYABLE_DB_CODES = new Set([
+  'ECONNRESET',
+  'PROTOCOL_CONNECTION_LOST',
+  'ETIMEDOUT',
+  'EPIPE',
+  'ENOTFOUND',
+  'ER_CLIENT_INTERACTION_TIMEOUT',
+]);
+
+function isRetryableDbError(err) {
+  if (!err) return false;
+  if (RETRYABLE_DB_CODES.has(err.code)) return true;
+  const msg = String(err.message || '').toLowerCase();
+  return (
+    msg.includes('closed state') ||
+    msg.includes('connection lost') ||
+    msg.includes('packets out of order')
+  );
+}
+
+/**
+ * Executes a parameterized SQL statement with a single automatic retry on idle disconnects.
+ */
+export async function execute(sql, params = []) {
+  try {
+    return await getPool().execute(sql, params);
+  } catch (err) {
+    if (!isRetryableDbError(err)) {
+      throw err;
+    }
+    return getPool().execute(sql, params);
+  }
+}
+
 /**
  * Runs a parameterized SQL query and returns the result rows.
  */
 export async function query(sql, params = []) {
-  const [rows] = await getPool().execute(sql, params);
+  const [rows] = await execute(sql, params);
   return rows;
 }
 

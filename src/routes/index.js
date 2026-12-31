@@ -1,50 +1,71 @@
 import { Router } from 'express';
 import { isDbConfigured, testDbConnection } from '../config/db.js';
+import { warmSkillsCache } from '../services/aiSkillsService.js';
 
 const router = Router();
 
 const TOOLS = [
   {
     slug: 'remove-background',
-    category: 'Image Tools',
+    category: 'Công cụ hình ảnh',
     variant: 'bg-remove',
     badgeVariant: 'purple',
     icon: 'image',
     showSparkle: true,
-    title: 'Remove Background',
-    description: 'Remove the background from any image quickly and easily.',
+    title: 'Xóa nền ảnh',
+    description: 'Tách nền khỏi mọi bức ảnh nhanh chóng và tự nhiên.',
     highlights: [
-      'Fast processing',
-      'High quality output',
-      'Free to use',
+      'Xử lý nhanh bằng AI trên trình duyệt',
+      'Chất lượng tách viền sắc nét',
+      'Miễn phí & bảo mật 100%',
     ],
     image: '/images/featured-remove-bg.jpg',
-    imageAlt: 'Remove Background illustration',
+    imageAlt: 'Minh họa công cụ Xóa nền ảnh',
     href: '/tools/remove-background',
-    ctaLabel: 'Try Now',
+    ctaLabel: 'Dùng ngay',
   },
   {
     slug: 'gemini-watermark-remover',
-    category: 'Image Tools',
+    category: 'Công cụ hình ảnh',
     variant: 'gemini',
     badgeVariant: 'lavender',
     icon: 'sparkle',
     showSparkle: false,
-    title: 'Gemini Watermark Remover',
-    description: 'Remove the Gemini watermark from images effortlessly.',
+    title: 'Xóa Watermark Gemini',
+    description: 'Loại bỏ logo watermark Gemini khỏi ảnh chỉ trong tích tắc.',
     highlights: [
-      '100% local browser processing',
-      'Lossless reverse alpha blending',
-      'Free & private to use',
+      'Xử lý hoàn toàn trên trình duyệt',
+      'Giữ nguyên chất lượng gốc không nén',
+      'Miễn phí & riêng tư tuyệt đối',
     ],
     image: '/images/featured-gemini-watermark.jpg',
-    imageAlt: 'Gemini Watermark Remover illustration',
+    imageAlt: 'Minh họa công cụ Xóa Watermark Gemini',
     href: '/tools/gemini-watermark-remover',
-    ctaLabel: 'Try Now',
+    ctaLabel: 'Dùng ngay',
+  },
+  {
+    slug: 'database-connection-tester',
+    category: 'Công cụ Database',
+    variant: 'db-tester',
+    badgeVariant: 'purple',
+    icon: 'database',
+    showSparkle: true,
+    title: 'Kiểm tra kết nối Database',
+    description: 'Kiểm tra nhanh kết nối MySQL, TiDB Cloud và SQL Server.',
+    highlights: [
+      'Hỗ trợ MySQL / MariaDB / TiDB & SQL Server',
+      'Nhập qua Form hoặc Connection String',
+      'Không lưu trữ thông tin đăng nhập',
+    ],
+    image: '/images/featured-db-tester.jpg',
+    imageAlt: 'Minh họa công cụ Kiểm tra kết nối Database',
+    href: '/tools/database-connection-tester',
+    ctaLabel: 'Dùng ngay',
   },
 ];
 
 router.get('/', (req, res) => {
+  warmSkillsCache();
   res.render('pages/home.njk', {
     title: 'My DevTools',
     featuredTools: TOOLS,
@@ -52,8 +73,9 @@ router.get('/', (req, res) => {
 });
 
 router.get('/tools', (req, res) => {
+  warmSkillsCache();
   res.render('pages/tools.njk', {
-    title: 'All Tools - My DevTools',
+    title: 'Tất cả công cụ - My DevTools',
     tools: TOOLS,
   });
 });

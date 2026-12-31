@@ -149,7 +149,7 @@
 
 .skill-card__title {
   margin: 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.24rem;
   line-height: 1.25;
@@ -248,7 +248,7 @@
 
 .skills-empty__title {
   margin: 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.25rem;
   color: #16103a;
 }
@@ -423,7 +423,7 @@
 
 .skills-modal__title {
   margin: 0.2rem 0 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1.45rem;
   color: #16103a;
 }

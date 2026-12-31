@@ -19,9 +19,9 @@
           <path d="M36 27L52 14M52 14L40 12M52 14L50 26" stroke="#5b3ec8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="tools-hero__greeting-text">
-          Pick an
+          Chọn một
           <span class="tools-hero__there">
-            agent!
+            trợ lý!
             <svg class="tools-hero__there-line" viewBox="0 0 90 12" fill="none" aria-hidden="true">
               <path d="M3 8C26 4 58 3 87 6" stroke="#6a48d7" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
@@ -51,10 +51,10 @@
           <path d="M14 34L8 40M19 37L14 42M11 29L6 34" stroke="#6d4ad8" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
         <p class="tools-hero__desc">
-          Personal library of agent skills, CLI commands &amp; docs<br>
-          to build and ship
+          Thư viện cá nhân lưu trữ skill, câu lệnh CLI &amp; tài liệu<br>
+          giúp xây dựng sản phẩm
           <strong class="tools-hero__highlight">
-            easier and faster.
+            dễ dàng và nhanh hơn.
             <svg class="tools-hero__highlight-line" viewBox="0 0 180 12" fill="none" aria-hidden="true">
               <path d="M3 8C54 4 124 3 177 6" stroke="#7c57e3" stroke-width="2.8" stroke-linecap="round"/>
             </svg>
@@ -72,7 +72,7 @@
           </button>
           <button type="button" class="skills-section-tab is-disabled" role="tab" aria-selected="false" disabled>
             <span>Prompts</span>
-            <span class="skills-soon-badge">Soon</span>
+            <span class="skills-soon-badge">Sắp có</span>
           </button>
         </div>
 
@@ -81,7 +81,7 @@
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
             </svg>
-            <span>Add Skill</span>
+            <span>Thêm skill</span>
           </button>
         {% endif %}
       </div>
@@ -218,13 +218,13 @@
 
     <div class="skill-cmd" data-view-cmd-wrap hidden>
       <code class="skill-cmd__code" data-view-cmd></code>
-      <button type="button" class="skill-cmd__copy" data-view-copy>Copy</button>
+      <button type="button" class="skill-cmd__copy" data-view-copy>Sao chép</button>
     </div>
 
     <div class="skills-view__docs-wrap">
       <div class="skills-view__docs-head">
-        <span>Documentation &amp; Notes</span>
-        <a class="skills-view__source" data-view-source target="_blank" rel="noopener noreferrer" hidden>Open Source &nearr;</a>
+        <span>Tài liệu &amp; Ghi chú</span>
+        <a class="skills-view__source" data-view-source target="_blank" rel="noopener noreferrer" hidden>Mở nguồn &nearr;</a>
       </div>
       <pre class="skills-view__docs" data-view-docs></pre>
     </div>
@@ -233,5 +233,6 @@
 {% endblock %}
 
 {% block scripts %}
+  <script id="ai-skills-initial-data" type="application/json">{{ skillsJson | safe }}</script>
   <script src="/js/pages/ai-agents.js" defer></script>
 {% endblock %}

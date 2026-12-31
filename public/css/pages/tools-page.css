@@ -43,9 +43,9 @@ body.page-tools {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-family: 'Playpen Sans', cursive;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.65vw, 1.4rem);
   color: #553ca8;
   transform: rotate(-7deg);
   transform-origin: center;
@@ -80,7 +80,7 @@ body.page-tools {
 
 .tools-hero__title {
   margin: 0;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.8rem, 5.2vw, 4.9rem);
   line-height: 1.05;

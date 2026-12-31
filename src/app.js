@@ -4,6 +4,7 @@ import express from 'express';
 import nunjucks from 'nunjucks';
 import indexRouter from './routes/index.js';
 import aiAgentsRouter from './routes/aiAgents.js';
+import dbTesterRouter from './routes/dbTester.js';
 import adminRouter from './routes/admin.js';
 import authApiRouter from './routes/authApi.js';
 import { getAdminPath, getAdminSession } from './middleware/adminAuth.js';
@@ -20,6 +21,7 @@ const gwrVendorDir = path.join(
   'src'
 );
 const lenisVendorDir = path.join(__dirname, '..', 'node_modules', 'lenis', 'dist');
+const swiperVendorDir = path.join(__dirname, '..', 'node_modules', 'swiper');
 
 const app = express();
 
@@ -35,6 +37,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(publicDir));
 app.use('/vendor/gemini-watermark-remover', express.static(gwrVendorDir));
 app.use('/vendor/lenis', express.static(lenisVendorDir));
+app.use('/vendor/swiper', express.static(swiperVendorDir));
 
 app.use((req, res, next) => {
   const adminSession = getAdminSession(req);
@@ -46,6 +49,7 @@ app.use((req, res, next) => {
 
 app.use('/', indexRouter);
 app.use('/', aiAgentsRouter);
+app.use('/', dbTesterRouter);
 app.use('/api/auth', authApiRouter);
 app.use(getAdminPath(), adminRouter);
 

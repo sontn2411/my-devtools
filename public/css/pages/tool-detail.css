@@ -111,7 +111,7 @@ body.page-tool-detail {
 
 .tool-detail__title {
   margin: 0 0 1rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.3rem, 3.6vw, 3.4rem);
   line-height: 1.06;
@@ -201,7 +201,7 @@ body.page-tool-detail {
 
 .tool-workspace__placeholder-title {
   margin: 0 0 0.45rem;
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 600;
   font-size: 1.25rem;
   color: #362e54;

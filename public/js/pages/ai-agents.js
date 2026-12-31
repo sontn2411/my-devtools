@@ -50,12 +50,12 @@
     try {
       await navigator.clipboard.writeText(text);
       const prev = button.textContent;
-      button.textContent = 'Copied!';
+      button.textContent = 'Đã chép!';
       window.setTimeout(() => {
         button.textContent = prev;
       }, 1400);
     } catch {
-      button.textContent = 'Failed';
+      button.textContent = 'Lỗi';
     }
   };
 
@@ -105,9 +105,9 @@
 
   const openViewModal = (skill) => {
     if (!viewModal) return;
-    viewCatEl.textContent = skill.category || 'General';
+    viewCatEl.textContent = skill.category || 'Chung';
     viewTitleEl.textContent = skill.name;
-    viewSummaryEl.textContent = skill.summary || 'No summary provided.';
+    viewSummaryEl.textContent = skill.summary || 'Chưa có mô tả.';
 
     viewTagsEl.replaceChildren();
     const tagList = (skill.tags || '')
@@ -137,7 +137,7 @@
       viewSourceLink.removeAttribute('href');
     }
 
-    viewDocsEl.textContent = skill.docs || 'No documentation added yet.';
+    viewDocsEl.textContent = skill.docs || 'Chưa có tài liệu hướng dẫn.';
     viewModal.hidden = false;
   };
 
@@ -152,18 +152,18 @@
 
       const title = document.createElement('p');
       title.className = 'skills-empty__title';
-      title.textContent = 'No skills saved yet';
+      title.textContent = 'Chưa có skill nào được lưu';
 
       const desc = document.createElement('p');
       desc.className = 'skills-empty__desc';
-      desc.textContent = 'Save your favorite agent skills, CLI commands, and docs in TiDB Cloud.';
+      desc.textContent = 'Lưu lại các skill, câu lệnh CLI và tài liệu hay dùng tại đây.';
 
       empty.append(title, desc);
       if (isAdmin) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'skills-btn skills-btn--primary';
-        btn.textContent = '+ Add First Skill';
+        btn.textContent = '+ Thêm skill đầu tiên';
         btn.addEventListener('click', () => openFormModal());
         empty.appendChild(btn);
       }
@@ -192,19 +192,19 @@
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'skill-icon-btn';
-        editBtn.title = 'Edit skill';
-        editBtn.setAttribute('aria-label', `Edit ${skill.name}`);
+        editBtn.title = 'Sửa skill';
+        editBtn.setAttribute('aria-label', `Sửa ${skill.name}`);
         editBtn.appendChild(createSvgIcon('M13.5 4.5l2 2L7 15H5v-2l8.5-8.5Z'));
         editBtn.addEventListener('click', () => openFormModal(skill));
 
         const deleteBtn = document.createElement('button');
         deleteBtn.type = 'button';
         deleteBtn.className = 'skill-icon-btn skill-icon-btn--danger';
-        deleteBtn.title = 'Delete skill';
-        deleteBtn.setAttribute('aria-label', `Delete ${skill.name}`);
+        deleteBtn.title = 'Xóa skill';
+        deleteBtn.setAttribute('aria-label', `Xóa ${skill.name}`);
         deleteBtn.appendChild(createSvgIcon('M5 6h10M8 6V4h4v2M7 6v9.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V6'));
         deleteBtn.addEventListener('click', async () => {
-          if (!window.confirm(`Delete "${skill.name}"?`)) return;
+          if (!window.confirm(`Xóa skill "${skill.name}"?`)) return;
           const res = await fetch(`/api/ai-agents/skills/${skill.id}`, { method: 'DELETE' });
           if (res.ok) {
             allSkills = allSkills.filter((item) => item.id !== skill.id);
@@ -222,7 +222,7 @@
 
       const summary = document.createElement('p');
       summary.className = 'skill-card__summary';
-      summary.textContent = skill.summary || 'No summary provided.';
+      summary.textContent = skill.summary || 'Chưa có mô tả.';
 
       card.append(top, title, summary);
 
@@ -254,7 +254,7 @@
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'skill-cmd__copy';
-        copyBtn.textContent = 'Copy';
+        copyBtn.textContent = 'Sao chép';
         copyBtn.addEventListener('click', () => copyCommand(skill.install_command, copyBtn));
 
         cmdBox.append(code, copyBtn);
@@ -267,7 +267,7 @@
       const viewBtn = document.createElement('button');
       viewBtn.type = 'button';
       viewBtn.className = 'skills-btn skills-btn--ghost';
-      viewBtn.textContent = 'View Docs';
+      viewBtn.textContent = 'Xem tài liệu';
       viewBtn.addEventListener('click', () => openViewModal(skill));
 
       footer.appendChild(viewBtn);
@@ -382,7 +382,7 @@
       const data = await res.json();
       if (!res.ok) {
         formErrorEl.hidden = false;
-        formErrorEl.textContent = data.error || 'Could not save skill.';
+        formErrorEl.textContent = data.error || 'Không thể lưu skill.';
         return;
       }
 
@@ -396,11 +396,26 @@
       renderGrid();
     } catch {
       formErrorEl.hidden = false;
-      formErrorEl.textContent = 'Network error while saving skill.';
+      formErrorEl.textContent = 'Lỗi kết nối khi lưu skill.';
     } finally {
       submitBtn.disabled = false;
     }
   });
 
-  loadSkills();
+  const initInitialSkills = () => {
+    const dataEl = document.getElementById('ai-skills-initial-data');
+    if (dataEl) {
+      try {
+        const parsed = JSON.parse(dataEl.textContent || '[]');
+        if (Array.isArray(parsed)) {
+          allSkills = parsed;
+          renderGrid();
+          return;
+        }
+      } catch {}
+    }
+    loadSkills();
+  };
+
+  initInitialSkills();
 })();

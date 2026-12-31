@@ -33,7 +33,7 @@
         <path d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 0 0 1.061 1.06l8.69-8.69Z"/>
         <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.43Z"/>
       </svg>
-      <span>Home</span>
+      <span>Trang chủ</span>
     </a>
 
     {% set isToolsActive = currentPath == '/tools' or currentPath.startsWith('/tools/') %}
@@ -48,7 +48,7 @@
         <rect x="3" y="13" width="8" height="8" rx="2"/>
         <rect x="13" y="13" width="8" height="8" rx="2"/>
       </svg>
-      <span>All Tools</span>
+      <span>Công cụ</span>
     </a>
 
     {% set isAiAgentsActive = currentPath == '/ai-agents' or currentPath.startsWith('/ai-agents/') %}
@@ -84,12 +84,12 @@
         </span>
       </button>
 
-      <div class="seasonal-popover" data-seasonal-popover hidden role="menu" aria-label="Seasonal theme selector">
+      <div class="seasonal-popover" data-seasonal-popover hidden role="menu" aria-label="Chọn hiệu ứng theo mùa">
         <div class="seasonal-popover__head">
-          <span class="seasonal-popover__title">Seasonal</span>
-          <div class="seasonal-mode-switch" role="group" aria-label="Effect mode">
-            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="auto">Auto</button>
-            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="off">Off</button>
+          <span class="seasonal-popover__title">Theo mùa</span>
+          <div class="seasonal-mode-switch" role="group" aria-label="Chế độ hiệu ứng">
+            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="auto">Tự động</button>
+            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="off">Tắt</button>
           </div>
         </div>
 
@@ -98,7 +98,7 @@
             <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0-4.5c1.7 0 2.8 1.5 2.2 3.1a2.8 2.8 0 0 1 3.5 3.5c1.6-.6 3.1.5 3.1 2.2s-1.5 2.8-3.1 2.2a2.8 2.8 0 0 1-3.5 3.5c.6 1.6-.5 3.1-2.2 3.1s-2.8-1.5-2.2-3.1a2.8 2.8 0 0 1-3.5-3.5c-1.6.6-3.1-.5-3.1-2.2s1.5-2.8 3.1-2.2A2.8 2.8 0 0 1 9.8 6.1C9.2 4.5 10.3 3 12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             </svg>
-            <span>Spring</span>
+            <span>Mùa xuân</span>
           </button>
 
           <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="summer">
@@ -106,14 +106,14 @@
               <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
               <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-            <span>Summer</span>
+            <span>Mùa hạ</span>
           </button>
 
           <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="autumn">
             <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3l2.2 4.2 4.3-1.2-1.8 4 3.3 2.5-4.3 1.3.7 3.7L12 15.5l-4.4 2 .7-3.7L4 12.5 7.3 10l-1.8-4 4.3 1.2L12 3Zm0 12.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Autumn</span>
+            <span>Mùa thu</span>
           </button>
 
           <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="winter">
@@ -121,7 +121,7 @@
               <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               <path d="M9.5 5.5L12 7.5l2.5-2M9.5 18.5L12 16.5l2.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Winter</span>
+            <span>Mùa đông</span>
           </button>
         </div>
 
@@ -134,14 +134,14 @@
               <path d="M6 9.5c3.5 2.5 8.5 2.5 12 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               <circle cx="12" cy="14" r="1.5" stroke="currentColor" stroke-width="1.6"/>
             </svg>
-            <span>Lunar New Year</span>
+            <span>Tết Âm lịch</span>
           </button>
 
           <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="christmas">
             <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3.5l5.5 6.5h-3l4 5h-3.2l3.7 4H5l3.7-4H5.5l4-5h-3L12 3.5Zm0 15.5v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Christmas</span>
+            <span>Giáng sinh</span>
           </button>
 
           <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="halloween">

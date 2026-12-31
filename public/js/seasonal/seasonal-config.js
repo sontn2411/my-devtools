@@ -14,16 +14,16 @@
   ];
 
   const OPTIONS = [
-    { id: 'auto', label: 'Auto Seasonal', icon: '✨' },
-    { id: 'spring', label: 'Spring', icon: '🌸' },
-    { id: 'summer', label: 'Summer', icon: '☀️' },
-    { id: 'autumn', label: 'Autumn', icon: '🍁' },
-    { id: 'winter', label: 'Winter', icon: '❄️' },
-    { id: 'lunar-new-year', label: 'Lunar New Year', icon: '🧧' },
-    { id: 'christmas', label: 'Christmas', icon: '🎄' },
+    { id: 'auto', label: 'Tự động theo mùa', icon: '✨' },
+    { id: 'spring', label: 'Mùa xuân', icon: '🌸' },
+    { id: 'summer', label: 'Mùa hạ', icon: '☀️' },
+    { id: 'autumn', label: 'Mùa thu', icon: '🍁' },
+    { id: 'winter', label: 'Mùa đông', icon: '❄️' },
+    { id: 'lunar-new-year', label: 'Tết Âm lịch', icon: '🧧' },
+    { id: 'christmas', label: 'Giáng sinh', icon: '🎄' },
     { id: 'halloween', label: 'Halloween', icon: '🎃' },
     { id: 'valentine', label: 'Valentine', icon: '💖' },
-    { id: 'off', label: 'Disable Effects', icon: '🚫' },
+    { id: 'off', label: 'Tắt hiệu ứng', icon: '🚫' },
   ];
 
   const THEMES = {

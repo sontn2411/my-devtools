@@ -15,20 +15,6 @@
       </svg>
     {% endif %}
 
-    <div class="featured-card__badge featured-card__badge--{{ tool.badgeVariant }}" aria-hidden="true">
-      {% if tool.icon == 'image' %}
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
-          <circle cx="9" cy="9.5" r="1.5" fill="currentColor"/>
-          <path d="M6 17l4.2-4.5a1 1 0 0 1 1.4 0L14 15l2-2a1 1 0 0 1 1.4 0L19 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      {% else %}
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M12 4L14.3 9.7L20 12L14.3 14.3L12 20L9.7 14.3L4 12L9.7 9.7L12 4Z" stroke="currentColor" stroke-width="1.9" fill="rgba(255, 255, 255, 0.55)" stroke-linejoin="round"/>
-        </svg>
-      {% endif %}
-    </div>
-
     <h3 class="featured-card__title">{{ tool.title }}</h3>
     <p class="featured-card__desc">{{ tool.description }}</p>
 

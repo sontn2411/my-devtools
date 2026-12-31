@@ -32,10 +32,12 @@ router.get('/ai-agents', async (req, res) => {
 
   const categories = [...new Set(skills.map((item) => item.category).filter(Boolean))];
   const isAdmin = Boolean(getAdminSession(req));
+  const skillsJson = JSON.stringify(skills).replace(/</g, '\\u003c');
 
   res.render('pages/ai-agents.njk', {
     title: 'AI Agents - My DevTools',
     skills,
+    skillsJson,
     categories,
     dbError,
     isAdmin,

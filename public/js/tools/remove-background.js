@@ -70,7 +70,7 @@ if (root) {
       '<svg viewBox="0 0 16 16" fill="none"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     const label = document.createElement('span');
-    label.textContent = 'Background removed';
+    label.textContent = 'Đã tách nền';
     lead.append(check, label);
 
     const metaWrap = document.createElement('div');
@@ -111,10 +111,10 @@ if (root) {
   const updateProgress = (key, current, total) => {
     const pct = total > 0 ? Math.min(100, Math.max(4, Math.round((current / total) * 100))) : 15;
     const isFetch = typeof key === 'string' && key.startsWith('fetch:');
-    loadingTitleEl.textContent = isFetch ? 'Downloading AI model...' : 'Removing background...';
+    loadingTitleEl.textContent = isFetch ? 'Đang tải mô hình AI...' : 'Đang tách nền ảnh...';
     loadingPercentEl.textContent = isFetch
-      ? `${pct}% • Caching model locally for future runs`
-      : `${pct}% • Processing locally in your browser`;
+      ? `${pct}% • Lưu đệm mô hình để dùng nhanh hơn cho lần sau`
+      : `${pct}% • Đang xử lý trực tiếp trên trình duyệt`;
     progressFillEl.style.width = `${pct}%`;
   };
 
@@ -201,13 +201,13 @@ if (root) {
     try {
       await refreshOutputBlob();
     } catch (error) {
-      setErrorStatus(error?.message || 'Could not update background color.');
+      setErrorStatus(error?.message || 'Không thể cập nhật màu nền.');
     }
   };
 
   const handleFile = async (file) => {
     if (!file || !ALLOWED_TYPES.has(file.type)) {
-      setErrorStatus('Please choose a valid PNG, JPG, or WebP image.');
+      setErrorStatus('Vui lòng chọn tệp ảnh PNG, JPG hoặc WebP hợp lệ.');
       return;
     }
 
@@ -218,8 +218,8 @@ if (root) {
     dropzone.hidden = true;
     resultEl.hidden = true;
     clearStatus();
-    loadingTitleEl.textContent = 'Preparing AI model...';
-    loadingPercentEl.textContent = '0% • First run downloads and caches the model locally';
+    loadingTitleEl.textContent = 'Đang chuẩn bị mô hình AI...';
+    loadingPercentEl.textContent = '0% • Lần đầu sẽ tải và lưu đệm mô hình trên trình duyệt';
     progressFillEl.style.width = '8%';
     loadingEl.hidden = false;
     revokeUrls();
@@ -246,12 +246,12 @@ if (root) {
       setViewMode('compare');
 
       const elapsedMs = Math.max(1, Math.round(performance.now() - start));
-      const modelLabel = currentModel === 'isnet_fp16' ? 'Quality' : 'Fast';
+      const modelLabel = currentModel === 'isnet_fp16' ? 'Chất lượng cao' : 'Nhanh';
       setSuccessStatus([
         `${cutoutImage.naturalWidth}×${cutoutImage.naturalHeight}`,
         modelLabel,
         `${elapsedMs} ms`,
-        '100% Local',
+        'Xử lý tại máy',
       ]);
     } catch (error) {
       revokeUrls();
@@ -259,7 +259,7 @@ if (root) {
       modelBar.hidden = false;
       dropzone.hidden = false;
       resultEl.hidden = true;
-      setErrorStatus(error?.message || 'Failed to remove background.');
+      setErrorStatus(error?.message || 'Không thể tách nền ảnh.');
     } finally {
       loadingEl.hidden = true;
     }

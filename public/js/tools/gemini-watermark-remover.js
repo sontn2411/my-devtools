@@ -60,7 +60,7 @@ if (root) {
       '<svg viewBox="0 0 16 16" fill="none"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     const label = document.createElement('span');
-    label.textContent = 'Watermark removed';
+    label.textContent = 'Đã xóa watermark';
     lead.append(check, label);
 
     const metaWrap = document.createElement('div');
@@ -155,13 +155,13 @@ if (root) {
     try {
       await refreshOutputBlob();
     } catch (error) {
-      setErrorStatus(error?.message || 'Could not change output format.');
+      setErrorStatus(error?.message || 'Không thể đổi định dạng ảnh.');
     }
   };
 
   const handleFile = async (file) => {
     if (!file || !ALLOWED_TYPES.has(file.type)) {
-      setErrorStatus('Please choose a valid PNG, JPG, or WebP image.');
+      setErrorStatus('Vui lòng chọn tệp ảnh PNG, JPG hoặc WebP hợp lệ.');
       return;
     }
 
@@ -192,14 +192,14 @@ if (root) {
 
       const elapsedMs = Math.max(1, Math.round(performance.now() - start));
       const tags = [`${img.naturalWidth}×${img.naturalHeight}`];
-      if (meta?.size) tags.push(`${meta.size}×${meta.size} mark`);
-      tags.push(`${elapsedMs} ms`, '100% Local');
+      if (meta?.size) tags.push(`Mark ${meta.size}×${meta.size}`);
+      tags.push(`${elapsedMs} ms`, 'Xử lý tại máy');
       setSuccessStatus(tags);
     } catch (error) {
       revokeUrls();
       dropzone.hidden = false;
       resultEl.hidden = true;
-      setErrorStatus(error?.message || 'Failed to process image.');
+      setErrorStatus(error?.message || 'Không thể xử lý ảnh.');
     } finally {
       loadingEl.hidden = true;
     }

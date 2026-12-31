@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 15;
+  z-index: 1;
 }
 
 .seasonal-atmosphere {
@@ -182,7 +182,7 @@ html[data-seasonal-theme='valentine'] .seasonal-atmosphere {
 }
 
 .seasonal-popover__title {
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 700;
   color: #181238;

@@ -1,0 +1,116 @@
+<div class="dbt-workspace" data-dbt-root>
+  <div class="dbt-toolbar">
+    <div class="dbt-engine-tabs" role="tablist" aria-label="Database engine">
+      <button type="button" class="dbt-engine-tab is-active" role="tab" aria-selected="true" data-dbt-engine="mysql">
+        <span>MySQL / MariaDB / TiDB</span>
+      </button>
+      <button type="button" class="dbt-engine-tab" role="tab" aria-selected="false" data-dbt-engine="mssql">
+        <span>SQL Server (MSSQL)</span>
+      </button>
+    </div>
+
+    <div class="dbt-mode-tabs" role="tablist" aria-label="Kiểu nhập">
+      <button type="button" class="dbt-mode-tab is-active" role="tab" aria-selected="true" data-dbt-mode="form">Biểu mẫu</button>
+      <button type="button" class="dbt-mode-tab" role="tab" aria-selected="false" data-dbt-mode="uri">Chuỗi kết nối</button>
+    </div>
+  </div>
+
+  <form class="dbt-form" data-dbt-form>
+    <div class="dbt-panel" data-dbt-panel="form">
+      <div class="dbt-grid dbt-grid--host">
+        <label class="dbt-field">
+          <span class="dbt-field__label">Host *</span>
+          <input class="dbt-input" type="text" name="host" data-dbt-field="host" placeholder="gateway01.ap-northeast-1.prod.aws.tidbcloud.com" autocomplete="off">
+        </label>
+
+        <label class="dbt-field">
+          <span class="dbt-field__label">Port</span>
+          <input class="dbt-input dbt-input--mono" type="number" name="port" data-dbt-field="port" value="3306" min="1" max="65535">
+        </label>
+      </div>
+
+      <div class="dbt-grid dbt-grid--2">
+        <label class="dbt-field">
+          <span class="dbt-field__label">Username *</span>
+          <input class="dbt-input" type="text" name="user" data-dbt-field="user" placeholder="root" autocomplete="off">
+        </label>
+
+        <label class="dbt-field">
+          <span class="dbt-field__label">Password</span>
+          <div class="dbt-password-wrap">
+            <input class="dbt-input" type="password" name="password" data-dbt-field="password" placeholder="••••••••" autocomplete="new-password">
+            <button type="button" class="dbt-eye-btn" data-dbt-toggle-pw aria-label="Hiện/ẩn mật khẩu">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+      </div>
+
+      <div class="dbt-grid dbt-grid--2">
+        <label class="dbt-field">
+          <span class="dbt-field__label">Database (tùy chọn)</span>
+          <input class="dbt-input" type="text" name="database" data-dbt-field="database" placeholder="my_devtools" autocomplete="off">
+        </label>
+
+        <label class="dbt-field">
+          <span class="dbt-field__label">SSL / TLS</span>
+          <select class="dbt-input" name="sslMode" data-dbt-field="sslMode">
+            <option value="off">Off</option>
+            <option value="require" selected>Require SSL</option>
+            <option value="skip-verify">SSL (Skip Verify)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="dbt-panel" data-dbt-panel="uri" hidden>
+      <label class="dbt-field">
+        <span class="dbt-field__label">Connection String / URI</span>
+        <textarea
+          class="dbt-textarea"
+          name="uri"
+          rows="4"
+          data-dbt-field="uri"
+          placeholder="mysql://user:password@host:3306/database?ssl-mode=REQUIRED"
+        ></textarea>
+      </label>
+      <p class="dbt-hint" data-dbt-uri-hint>
+        Hỗ trợ URI <code>mysql://...</code>, <code>mariadb://...</code>, <code>mssql://...</code> hoặc chuỗi SQL Server <code>Server=host,1433;Database=db;User Id=sa;Password=...;Encrypt=true;</code>
+      </p>
+    </div>
+
+    <div class="dbt-actions">
+      <button type="button" class="dbt-btn dbt-btn--ghost" data-dbt-clear>Xóa</button>
+      <button type="submit" class="dbt-btn dbt-btn--primary" data-dbt-submit>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M11 2.5L4.5 11H10l-1 6.5L15.5 9H10l1-6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span>Kiểm tra kết nối</span>
+      </button>
+    </div>
+  </form>
+
+  <section class="dbt-result" data-dbt-result hidden aria-live="polite">
+    <div class="dbt-result__head">
+      <div class="dbt-result__status">
+        <span class="dbt-result__dot" aria-hidden="true"></span>
+        <strong class="dbt-result__title" data-dbt-result-title></strong>
+      </div>
+      <span class="dbt-result__latency" data-dbt-result-latency></span>
+    </div>
+
+    <div class="dbt-result__meta" data-dbt-result-meta hidden></div>
+    <div class="dbt-result__diag" data-dbt-result-diag hidden>
+      <p class="dbt-result__diag-title" data-dbt-diag-title></p>
+      <p class="dbt-result__diag-hint" data-dbt-diag-hint></p>
+      <pre class="dbt-result__raw" data-dbt-diag-raw></pre>
+    </div>
+  </section>
+
+  <p class="dbt-privacy-note">
+    Thông tin kết nối chỉ dùng để kiểm tra trực tiếp 1 lần và không được lưu lại trên hệ thống.
+  </p>
+</div>

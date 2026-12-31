@@ -1,12 +1,12 @@
 <div class="rbg" data-rbg>
   <div class="rbg-model-bar" data-rbg-model-bar>
-    <span class="rbg-model-label">Model Quality</span>
-    <div class="rbg-model-group" role="group" aria-label="AI model quality">
+    <span class="rbg-model-label">Chất lượng mô hình</span>
+    <div class="rbg-model-group" role="group" aria-label="Chất lượng mô hình AI">
       <button type="button" class="rbg-model-btn is-active" data-rbg-model="isnet_quint8" aria-pressed="true">
-        Fast (~40MB)
+        Nhanh (~40MB)
       </button>
       <button type="button" class="rbg-model-btn" data-rbg-model="isnet_fp16" aria-pressed="false">
-        Quality (~80MB)
+        Chất lượng cao (~80MB)
       </button>
     </div>
   </div>
@@ -25,14 +25,14 @@
         <path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
-    <p class="rbg-dropzone__title">Drop your image here or click to browse</p>
+    <p class="rbg-dropzone__title">Kéo thả ảnh vào đây hoặc nhấn để chọn</p>
     <p class="rbg-dropzone__hint">
-      Drag &amp; drop, browse files, or press <code>Ctrl+V</code> to paste
+      Hỗ trợ kéo thả, chọn tệp hoặc nhấn <code>Ctrl+V</code> để dán ảnh
     </p>
     <div class="rbg-dropzone__chips" aria-hidden="true">
       <span class="rbg-dropzone__chip">PNG &middot; JPG &middot; WebP</span>
-      <span class="rbg-dropzone__chip">100% Local AI</span>
-      <span class="rbg-dropzone__chip">Cached in Browser</span>
+      <span class="rbg-dropzone__chip">AI chạy tại máy</span>
+      <span class="rbg-dropzone__chip">Lưu cache trình duyệt</span>
     </div>
   </label>
 
@@ -43,8 +43,8 @@
         <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
       </svg>
     </div>
-    <p class="rbg-loading__title" data-rbg-loading-title>Preparing AI model...</p>
-    <p class="rbg-loading__desc" data-rbg-loading-percent>0% &bull; First run downloads and caches the model locally</p>
+    <p class="rbg-loading__title" data-rbg-loading-title>Đang chuẩn bị mô hình AI...</p>
+    <p class="rbg-loading__desc" data-rbg-loading-percent>0% &bull; Lần đầu sẽ tải và lưu đệm mô hình trên trình duyệt</p>
     <div class="rbg-loading__bar" aria-hidden="true">
       <span class="rbg-loading__bar-fill" data-rbg-progress-fill style="width: 8%;"></span>
     </div>
@@ -54,14 +54,14 @@
 
   <div class="rbg-result" data-rbg-result hidden>
     <div class="rbg-toolbar">
-      <div class="rbg-tabs" role="tablist" aria-label="Preview mode">
-        <button type="button" class="rbg-tab is-active" data-rbg-mode="compare" role="tab" aria-selected="true">Compare</button>
-        <button type="button" class="rbg-tab" data-rbg-mode="cutout" role="tab" aria-selected="false">Cutout</button>
-        <button type="button" class="rbg-tab" data-rbg-mode="original" role="tab" aria-selected="false">Original</button>
+      <div class="rbg-tabs" role="tablist" aria-label="Chế độ xem">
+        <button type="button" class="rbg-tab is-active" data-rbg-mode="compare" role="tab" aria-selected="true">So sánh</button>
+        <button type="button" class="rbg-tab" data-rbg-mode="cutout" role="tab" aria-selected="false">Đã tách nền</button>
+        <button type="button" class="rbg-tab" data-rbg-mode="original" role="tab" aria-selected="false">Ảnh gốc</button>
       </div>
 
       <div class="rbg-format-wrap">
-        <span class="rbg-format-label">Format</span>
+        <span class="rbg-format-label">Định dạng</span>
         <div class="rbg-format-group" role="group" aria-label="Output format">
           <button type="button" class="rbg-format-btn is-active" data-rbg-format="image/png" aria-pressed="true">PNG</button>
           <button type="button" class="rbg-format-btn" data-rbg-format="image/webp" aria-pressed="false">WebP</button>
@@ -70,35 +70,35 @@
     </div>
 
     <div class="rbg-bg-bar">
-      <span class="rbg-format-label">Background</span>
-      <div class="rbg-bg-swatches" role="group" aria-label="Output background color">
+      <span class="rbg-format-label">Màu nền</span>
+      <div class="rbg-bg-swatches" role="group" aria-label="Màu nền đầu ra">
         <button
           type="button"
           class="rbg-bg-swatch rbg-bg-swatch--transparent is-active"
           data-rbg-bg="transparent"
           aria-pressed="true"
-          title="Transparent"
-          aria-label="Transparent background"
+          title="Trong suốt"
+          aria-label="Nền trong suốt"
         ></button>
         <button
           type="button"
           class="rbg-bg-swatch rbg-bg-swatch--white"
           data-rbg-bg="#ffffff"
           aria-pressed="false"
-          title="White"
-          aria-label="White background"
+          title="Trắng"
+          aria-label="Nền trắng"
         ></button>
         <button
           type="button"
           class="rbg-bg-swatch rbg-bg-swatch--dark"
           data-rbg-bg="#0f172a"
           aria-pressed="false"
-          title="Dark"
-          aria-label="Dark background"
+          title="Tối"
+          aria-label="Nền tối"
         ></button>
-        <label class="rbg-bg-picker" title="Custom color">
-          <input type="color" value="#ede9fe" data-rbg-bg-color aria-label="Custom background color">
-          <span>Custom</span>
+        <label class="rbg-bg-picker" title="Màu tùy chọn">
+          <input type="color" value="#ede9fe" data-rbg-bg-color aria-label="Màu nền tùy chọn">
+          <span>Tùy chọn</span>
         </label>
       </div>
     </div>
@@ -113,12 +113,12 @@
           </svg>
         </span>
       </div>
-      <span class="rbg-compare__badge rbg-compare__badge--left">Original</span>
+      <span class="rbg-compare__badge rbg-compare__badge--left">Ảnh gốc</span>
       <span class="rbg-compare__badge rbg-compare__badge--right">
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"/>
         </svg>
-        <span>Cutout</span>
+        <span>Đã tách nền</span>
       </span>
       <input
         type="range"
@@ -136,10 +136,10 @@
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Download Image</span>
+        <span>Tải ảnh về</span>
       </a>
       <button type="button" class="rbg-btn rbg-btn--ghost" data-rbg-reset>
-        Upload Another
+        Chọn ảnh khác
       </button>
     </div>
   </div>
