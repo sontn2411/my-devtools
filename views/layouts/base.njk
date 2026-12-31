@@ -11,12 +11,14 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/components/header.css">
   <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/page-loader.css">
   {% block styles %}{% endblock %}
 </head>
 <body{% block bodyAttrs %}{% endblock %}>
   {% include "components/header.njk" %}
   {% block content %}{% endblock %}
   {% include "components/footer.njk" %}
+  {% include "components/page-loader.njk" %}
   <script src="/js/header-nav.js" defer></script>
   {% block scripts %}{% endblock %}
 </body>
