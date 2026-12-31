@@ -1,0 +1,48 @@
+{% extends "layouts/admin-base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<main class="admin-dash">
+  <header class="admin-topbar">
+    <div class="admin-topbar__brand">
+      <span class="admin-topbar__dot" aria-hidden="true"></span>
+      <div>
+        <h1 class="admin-topbar__title">Admin Panel</h1>
+        <p class="admin-topbar__user">Signed in as <strong>{{ adminUser }}</strong></p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ adminPath }}/logout">
+      <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+      <button class="admin-btn admin-btn--ghost" type="submit">Sign Out</button>
+    </form>
+  </header>
+
+  <section class="admin-stats" aria-label="System overview">
+    <article class="admin-stat-card">
+      <span class="admin-stat-card__label">Server</span>
+      <strong class="admin-stat-card__value is-ok">Online</strong>
+    </article>
+
+    <article class="admin-stat-card">
+      <span class="admin-stat-card__label">Database (TiDB)</span>
+      <strong class="admin-stat-card__value {% if dbStatus == 'connected' %}is-ok{% else %}is-warn{% endif %}">
+        {% if dbStatus == 'connected' %}Connected{% elif dbStatus == 'not_configured' %}Not Configured{% else %}Disconnected{% endif %}
+      </strong>
+    </article>
+
+    <article class="admin-stat-card">
+      <span class="admin-stat-card__label">Access Mode</span>
+      <strong class="admin-stat-card__value">Private URL</strong>
+    </article>
+  </section>
+
+  <section class="admin-workspace" aria-label="Admin workspace">
+    <h2 class="admin-workspace__title">Workspace</h2>
+    <p class="admin-workspace__desc">
+      Bạn đã đăng nhập thành công vào khu vực quản trị riêng. Các chức năng quản lý (tools, AI agents, dữ liệu TiDB Cloud) sẽ được tích hợp tại đây.
+    </p>
+  </section>
+</main>
+{% endblock %}

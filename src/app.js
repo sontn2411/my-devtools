@@ -3,6 +3,10 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import nunjucks from 'nunjucks';
 import indexRouter from './routes/index.js';
+import aiAgentsRouter from './routes/aiAgents.js';
+import adminRouter from './routes/admin.js';
+import authApiRouter from './routes/authApi.js';
+import { getAdminPath, getAdminSession } from './middleware/adminAuth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const viewsDir = path.join(__dirname, '..', 'views');
@@ -31,11 +35,17 @@ app.use(express.static(publicDir));
 app.use('/vendor/gemini-watermark-remover', express.static(gwrVendorDir));
 
 app.use((req, res, next) => {
+  const adminSession = getAdminSession(req);
   res.locals.currentPath = req.path;
+  res.locals.isAdmin = Boolean(adminSession);
+  res.locals.adminUser = adminSession?.u || null;
   next();
 });
 
 app.use('/', indexRouter);
+app.use('/', aiAgentsRouter);
+app.use('/api/auth', authApiRouter);
+app.use(getAdminPath(), adminRouter);
 
 app.use((req, res) => {
   res.status(404).render('errors/404.njk', {

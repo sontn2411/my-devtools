@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { isDbConfigured, testDbConnection } from '../config/db.js';
 
 const router = Router();
 
@@ -69,14 +70,31 @@ router.get('/tools/:slug', (req, res, next) => {
   });
 });
 
-router.get('/about', (req, res) => {
-  res.render('pages/about.njk', {
-    title: 'About Me - My DevTools',
-  });
-});
-
 router.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+router.get('/health/db', async (req, res) => {
+  if (!isDbConfigured()) {
+    return res.status(503).json({
+      status: 'unconfigured',
+      database: 'not_configured',
+    });
+  }
+
+  try {
+    await testDbConnection();
+    return res.json({
+      status: 'ok',
+      database: 'connected',
+    });
+  } catch (err) {
+    console.error('[DB] Health check failed:', err.message);
+    return res.status(503).json({
+      status: 'error',
+      database: 'disconnected',
+    });
+  }
 });
 
 export default router;

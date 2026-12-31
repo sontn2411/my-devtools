@@ -186,4 +186,87 @@
     const current = nav.querySelector('.site-header__link.is-active') || links[0];
     setIndicator(current, false);
   });
+
+  const authModal = document.querySelector('[data-auth-modal]');
+  const authTrigger = document.querySelector('[data-auth-trigger]');
+  const authForm = authModal?.querySelector('[data-auth-form]');
+  const authError = authModal?.querySelector('[data-auth-error]');
+  const authSubmit = authModal?.querySelector('[data-auth-submit]');
+  const authLogout = authModal?.querySelector('[data-auth-logout]');
+
+  const closeAuthModal = () => {
+    if (authModal) authModal.hidden = true;
+  };
+
+  const openAuthModal = () => {
+    if (!authModal) return;
+    if (authError) {
+      authError.hidden = true;
+      authError.textContent = '';
+    }
+    authModal.hidden = false;
+    const usernameInput = authForm?.querySelector('input[name="username"]');
+    if (usernameInput) {
+      window.setTimeout(() => usernameInput.focus(), 20);
+    }
+  };
+
+  authTrigger?.addEventListener('click', openAuthModal);
+  authModal?.querySelectorAll('[data-auth-close]').forEach((el) => {
+    el.addEventListener('click', closeAuthModal);
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && authModal && !authModal.hidden) {
+      closeAuthModal();
+    }
+  });
+
+  authForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (authError) {
+      authError.hidden = true;
+      authError.textContent = '';
+    }
+    if (authSubmit) authSubmit.disabled = true;
+
+    const formData = new FormData(authForm);
+    const payload = {
+      username: String(formData.get('username') || ''),
+      password: String(formData.get('password') || ''),
+    };
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (authError) {
+          authError.hidden = false;
+          authError.textContent = data.error || 'Đăng nhập thất bại.';
+        }
+        return;
+      }
+      window.location.reload();
+    } catch {
+      if (authError) {
+        authError.hidden = false;
+        authError.textContent = 'Lỗi kết nối khi đăng nhập.';
+      }
+    } finally {
+      if (authSubmit) authSubmit.disabled = false;
+    }
+  });
+
+  authLogout?.addEventListener('click', async () => {
+    authLogout.disabled = true;
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      window.location.reload();
+    }
+  });
 })();

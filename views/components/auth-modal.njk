@@ -1,0 +1,67 @@
+<div class="auth-modal" data-auth-modal hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="auth-modal__backdrop" data-auth-close></div>
+  <div class="auth-modal__panel">
+    <div class="auth-modal__header">
+      <div>
+        <h2 id="auth-modal-title" class="auth-modal__title">
+          {% if isAdmin %}Admin Session{% else %}Admin Login{% endif %}
+        </h2>
+        <p class="auth-modal__subtitle">
+          {% if isAdmin %}
+            Đang đăng nhập với quyền quản trị.
+          {% else %}
+            Đăng nhập để quản lý nội dung trên hệ thống.
+          {% endif %}
+        </p>
+      </div>
+      <button type="button" class="auth-modal__close" data-auth-close aria-label="Đóng">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    {% if isAdmin %}
+      <div class="auth-modal__status">
+        <span class="auth-modal__status-badge">
+          <span class="auth-modal__status-dot" aria-hidden="true"></span>
+          Signed in as <strong>{{ adminUser }}</strong>
+        </span>
+      </div>
+      <div class="auth-modal__actions">
+        <button type="button" class="auth-modal__btn auth-modal__btn--ghost" data-auth-close>Đóng</button>
+        <button type="button" class="auth-modal__btn auth-modal__btn--danger" data-auth-logout>Đăng xuất</button>
+      </div>
+    {% else %}
+      <div class="auth-modal__error" data-auth-error hidden role="alert"></div>
+      <form class="auth-modal__form" data-auth-form>
+        <label class="auth-modal__field">
+          <span class="auth-modal__label">Username</span>
+          <input
+            class="auth-modal__input"
+            type="text"
+            name="username"
+            autocomplete="username"
+            required
+            placeholder="admin"
+          >
+        </label>
+        <label class="auth-modal__field">
+          <span class="auth-modal__label">Password</span>
+          <input
+            class="auth-modal__input"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            placeholder="••••••••"
+          >
+        </label>
+        <div class="auth-modal__actions">
+          <button type="button" class="auth-modal__btn auth-modal__btn--ghost" data-auth-close>Hủy</button>
+          <button type="submit" class="auth-modal__btn auth-modal__btn--primary" data-auth-submit>Đăng nhập</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>

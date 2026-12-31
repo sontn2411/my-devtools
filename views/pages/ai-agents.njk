@@ -1,0 +1,207 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block bodyAttrs %} class="page-tools"{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/css/pages/tools-page.css">
+  <link rel="stylesheet" href="/css/pages/ai-agents.css">
+{% endblock %}
+
+{% block content %}
+<main class="tools-page">
+  <div class="tools-page__inner">
+    <header class="tools-page__hero">
+      <div class="tools-hero__greeting">
+        <svg class="tools-hero__greeting-arrow" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+          <path d="M4 32C7 20 14 14 23 13" stroke="#5b3ec8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M36 27L52 14M52 14L40 12M52 14L50 26" stroke="#5b3ec8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="tools-hero__greeting-text">
+          Pick an
+          <span class="tools-hero__there">
+            agent!
+            <svg class="tools-hero__there-line" viewBox="0 0 90 12" fill="none" aria-hidden="true">
+              <path d="M3 8C26 4 58 3 87 6" stroke="#6a48d7" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <svg class="tools-hero__greeting-burst" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+          <path d="M4 8L24 3M7 17L30 16M5 25L22 29" stroke="#6a48d7" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="tools-hero__title">
+        <span class="tools-hero__title-dark">AI </span><span class="tools-hero__title-accent">Agents<svg class="tools-hero__crown" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+            <path d="M8 38L12 16L24 27L34 10L44 27L56 16L52 38Z" stroke="#6946d6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M10 44H50" stroke="#6946d6" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="11" cy="12" r="2.6" fill="#6946d6"/>
+            <circle cx="34" cy="6" r="2.8" fill="#6946d6"/>
+            <circle cx="57" cy="12" r="2.6" fill="#6946d6"/>
+          </svg><svg class="tools-hero__swash" viewBox="0 0 260 36" fill="none" aria-hidden="true">
+            <path d="M6 18C74 7 170 6 246 11C254 11.5 252 15 244 16L176 28C171 29 172 24 179 20L198 11" stroke="#6b48d9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg></span>
+      </h1>
+
+      <div class="tools-hero__subtitle">
+        <svg class="tools-hero__rocket" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M37 11C31 11 23 14 18 20L11 22L16 28L20 32L26 37L28 30C34 25 37 17 37 11Z" stroke="#6d4ad8" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="27" cy="21" r="3" stroke="#6d4ad8" stroke-width="2.2"/>
+          <path d="M14 34L8 40M19 37L14 42M11 29L6 34" stroke="#6d4ad8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <p class="tools-hero__desc">
+          Personal library of agent skills, CLI commands &amp; docs<br>
+          to build and ship
+          <strong class="tools-hero__highlight">
+            easier and faster.
+            <svg class="tools-hero__highlight-line" viewBox="0 0 180 12" fill="none" aria-hidden="true">
+              <path d="M3 8C54 4 124 3 177 6" stroke="#7c57e3" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </strong>
+        </p>
+      </div>
+    </header>
+
+    <section class="skills-hub" data-skills-app data-is-admin="{{ 'true' if isAdmin else 'false' }}">
+      <div class="skills-hub__top">
+        <div class="skills-section-tabs" role="tablist" aria-label="AI Agents sections">
+          <button type="button" class="skills-section-tab is-active" role="tab" aria-selected="true">
+            <span>Skills</span>
+            <span class="skills-count-badge" data-skills-count>{{ skills.length }}</span>
+          </button>
+          <button type="button" class="skills-section-tab is-disabled" role="tab" aria-selected="false" disabled>
+            <span>Prompts</span>
+            <span class="skills-soon-badge">Soon</span>
+          </button>
+        </div>
+
+        {% if isAdmin %}
+          <button type="button" class="skills-btn skills-btn--primary" data-skill-add>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <span>Add Skill</span>
+          </button>
+        {% endif %}
+      </div>
+
+      {% if dbError %}
+        <div class="skills-alert" role="alert">{{ dbError }}</div>
+      {% endif %}
+
+      <div class="skills-grid" data-skills-grid></div>
+    </section>
+  </div>
+</main>
+
+{% if isAdmin %}
+<div class="skills-modal" data-skill-form-modal hidden role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+  <div class="skills-modal__backdrop" data-modal-close></div>
+  <div class="skills-modal__panel">
+    <div class="skills-modal__header">
+      <h2 id="skill-modal-title" class="skills-modal__title" data-skill-form-title>Add New Skill</h2>
+      <button type="button" class="skills-modal__close" data-modal-close aria-label="Close modal">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="skills-alert" data-skill-form-error hidden role="alert"></div>
+
+    <form class="skills-form" data-skill-form>
+      <input type="hidden" name="id" data-field="id">
+
+      <div class="skills-form__row">
+        <label class="skills-field">
+          <span class="skills-field__label">Skill Name *</span>
+          <input class="skills-field__input" type="text" name="name" data-field="name" required maxlength="160" placeholder="e.g. Systematic Debugging">
+        </label>
+
+        <label class="skills-field">
+          <span class="skills-field__label">Category</span>
+          <input class="skills-field__input" type="text" name="category" data-field="category" list="skill-category-list" maxlength="80" placeholder="Coding">
+          <datalist id="skill-category-list">
+            <option value="Coding"></option>
+            <option value="Design"></option>
+            <option value="DevOps"></option>
+            <option value="Research"></option>
+            <option value="General"></option>
+          </datalist>
+        </label>
+      </div>
+
+      <label class="skills-field">
+        <span class="skills-field__label">Short Summary</span>
+        <input class="skills-field__input" type="text" name="summary" data-field="summary" maxlength="400" placeholder="Brief description of what this skill does">
+      </label>
+
+      <label class="skills-field">
+        <span class="skills-field__label">Run / Install Command</span>
+        <input class="skills-field__input skills-field__input--mono" type="text" name="install_command" data-field="install_command" maxlength="500" placeholder="e.g. npx skills add vercel-labs/agent-skills">
+      </label>
+
+      <div class="skills-form__row">
+        <label class="skills-field">
+          <span class="skills-field__label">Tags (comma separated)</span>
+          <input class="skills-field__input" type="text" name="tags" data-field="tags" maxlength="255" placeholder="debug, workflow, cli">
+        </label>
+
+        <label class="skills-field">
+          <span class="skills-field__label">Source URL</span>
+          <input class="skills-field__input" type="url" name="source_url" data-field="source_url" maxlength="500" placeholder="https://github.com/...">
+        </label>
+      </div>
+
+      <label class="skills-field">
+        <span class="skills-field__label">Docs / Notes / Prompt Instructions</span>
+        <textarea class="skills-field__textarea" name="docs" data-field="docs" rows="7" maxlength="50000" placeholder="Paste skill documentation, usage steps, flags, or notes..."></textarea>
+      </label>
+
+      <div class="skills-form__actions">
+        <button type="button" class="skills-btn skills-btn--ghost" data-modal-close>Cancel</button>
+        <button type="submit" class="skills-btn skills-btn--primary" data-skill-submit>Save Skill</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div class="skills-modal" data-skill-view-modal hidden role="dialog" aria-modal="true" aria-labelledby="skill-view-title">
+  <div class="skills-modal__backdrop" data-modal-close></div>
+  <div class="skills-modal__panel skills-modal__panel--wide">
+    <div class="skills-modal__header">
+      <div>
+        <span class="skill-card__category" data-view-category></span>
+        <h2 id="skill-view-title" class="skills-modal__title" data-view-title></h2>
+      </div>
+      <button type="button" class="skills-modal__close" data-modal-close aria-label="Close docs modal">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="skills-view__summary" data-view-summary></p>
+    <div class="skill-card__tags" data-view-tags></div>
+
+    <div class="skill-cmd" data-view-cmd-wrap hidden>
+      <code class="skill-cmd__code" data-view-cmd></code>
+      <button type="button" class="skill-cmd__copy" data-view-copy>Copy</button>
+    </div>
+
+    <div class="skills-view__docs-wrap">
+      <div class="skills-view__docs-head">
+        <span>Documentation &amp; Notes</span>
+        <a class="skills-view__source" data-view-source target="_blank" rel="noopener noreferrer" hidden>Open Source &nearr;</a>
+      </div>
+      <pre class="skills-view__docs" data-view-docs></pre>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/js/pages/ai-agents.js" defer></script>
+{% endblock %}

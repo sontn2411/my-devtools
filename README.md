@@ -8,7 +8,7 @@
 
 ### 1. Giao diện & Điều hướng tổng thể
 
-- **Header nổi kính mờ (`views/components/header.njk`)**: Logo bên trái kèm hiệu ứng đám mây trượt ra từ mép trái khi cuộn trang xuống, và thanh menu pill căn giữa (`Home`, `All Tools`, `About Me`) với hiệu ứng pill trượt chuyển tab mượt mà (`@view-transition` + `public/js/header-nav.js`).
+- **Header nổi kính mờ (`views/components/header.njk`)**: Logo bên trái kèm hiệu ứng đám mây trượt ra từ mép trái khi cuộn trang xuống, và thanh menu pill căn giữa (`Home`, `All Tools`, `AI Agents`) với hiệu ứng pill trượt chuyển tab mượt mà (`@view-transition` + `public/js/header-nav.js`).
 - **Footer minh họa (`views/components/footer.njk`)**: Trang trí hai bên bằng `footer-left.webp` / `footer-right.webp` và dòng `Built with ♥ by Me` ở giữa.
 - **Tối ưu hiển thị**: Thanh cuộn phong cách glass tím, giữ ổn định khoảng trống thanh cuộn (`scrollbar-gutter: stable`) chống dịch layout khi chuyển trang, hỗ trợ responsive cho Desktop, Laptop, iPad và Mobile.
 
@@ -37,7 +37,7 @@
 
 ### 6. Các trang & route phụ trợ
 
-- **About Me (`/about`)**: Trang giới thiệu tổng quan và tech stack của dự án.
+- **AI Agents (`/ai-agents`)**: Trang giới thiệu & không gian chờ tính năng AI Agents (`views/pages/ai-agents.njk`).
 - **Health Check (`/health`)**: Trả về JSON `{ "status": "ok" }`.
 - **Trang lỗi (`404` / `500`)**: Xử lý route không tồn tại (`views/errors/404.njk`) và lỗi hệ thống (`views/errors/500.njk`).
 
@@ -77,7 +77,7 @@ my-devtools/
 │   │   └── tool-card.njk
 │   ├── errors/                          # 404.njk, 500.njk
 │   ├── layouts/                         # base.njk
-│   └── pages/                           # home.njk, tools.njk, tool-detail.njk, about.njk
+│   └── pages/                           # home.njk, tools.njk, tool-detail.njk, ai-agents.njk
 └── package.json
 ```
 
@@ -101,6 +101,10 @@ my-devtools/
 - **Biến môi trường:**
   - `PORT`: Cổng chạy server (mặc định `3000`).
   - `NODE_ENV`: Đặt `production` để bật cache template của Nunjucks.
+
+### Cấu hình Database (MySQL / TiDB Cloud)
+1. Tạo tệp `.env` từ mẫu `.env.example` và điền thông tin cluster TiDB Cloud của bạn (`DB_HOST`, `DB_PORT=4000`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true`) hoặc dùng `DATABASE_URL`.
+2. Kiểm tra kết nối database qua endpoint `GET /health/db`.
 
 ---
 
