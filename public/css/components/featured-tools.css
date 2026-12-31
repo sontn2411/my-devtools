@@ -187,6 +187,13 @@
     #ffffff;
 }
 
+.featured-card--json-viewer {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(251, 207, 232, 0.34), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(196, 181, 253, 0.3), transparent 52%),
+    #ffffff;
+}
+
 .featured-card__visual {
   position: relative;
   height: 100%;
@@ -209,7 +216,8 @@
 }
 
 .featured-card--gemini .featured-card__img,
-.featured-card--db-tester .featured-card__img {
+.featured-card--db-tester .featured-card__img,
+.featured-card--json-viewer .featured-card__img {
   mix-blend-mode: multiply;
 }
 

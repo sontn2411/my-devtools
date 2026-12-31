@@ -1,0 +1,108 @@
+<div class="jv-workspace" data-jv-root>
+  <div class="jv-input-wrap" data-jv-dropzone>
+    <div class="jv-input-head">
+      <span class="jv-label">Dán chuỗi JSON hoặc kéo thả tệp <code>.json</code> vào đây</span>
+      <div class="jv-input-actions">
+        <button type="button" class="jv-chip-btn" data-jv-format>Định dạng</button>
+        <button type="button" class="jv-chip-btn" data-jv-minify>Thu gọn</button>
+        <button type="button" class="jv-chip-btn" data-jv-copy-input>Sao chép</button>
+        <button type="button" class="jv-chip-btn" data-jv-sample>Dữ liệu mẫu</button>
+        <button type="button" class="jv-chip-btn" data-jv-clear>Xóa</button>
+      </div>
+    </div>
+
+    <div class="jv-editor" data-jv-editor>
+      <div class="jv-editor__gutter" data-jv-gutter data-lenis-prevent aria-hidden="true">
+        <span class="jv-editor__line">1</span>
+      </div>
+      <textarea
+        class="jv-textarea"
+        rows="12"
+        data-jv-input
+        data-lenis-prevent
+        spellcheck="false"
+        wrap="off"
+        placeholder='{"status": "ok", "data": {"items": [...]}} hoặc chuỗi JSON bị escape từ log...'
+        aria-label="Chuỗi JSON đầu vào"
+      ></textarea>
+    </div>
+
+    <div class="jv-input-foot">
+      <div class="jv-stats" data-jv-stats hidden>
+        <span class="jv-stat" data-jv-stat-size></span>
+        <span class="jv-stat" data-jv-stat-depth></span>
+        <span class="jv-stat" data-jv-stat-nodes></span>
+        <span class="jv-stat jv-stat--unescaped" data-jv-stat-unescaped hidden>Đã tự giải mã chuỗi escape</span>
+      </div>
+
+      <button type="button" class="jv-btn jv-btn--primary" data-jv-parse title="Phân tích &amp; Xem (Ctrl + Enter)">
+        Phân tích &amp; Xem
+      </button>
+    </div>
+  </div>
+
+  <div class="jv-error" data-jv-error hidden role="alert">
+    <div class="jv-error__head">
+      <div class="jv-error__title-wrap">
+        <strong class="jv-error__title">JSON không hợp lệ</strong>
+        <span class="jv-error__loc" data-jv-error-loc hidden></span>
+      </div>
+      <div class="jv-error__actions">
+        <button type="button" class="jv-error__btn" data-jv-jump-error hidden>Tới chỗ lỗi</button>
+        <button type="button" class="jv-error__btn jv-error__btn--primary" data-jv-autofix>Thử tự sửa</button>
+      </div>
+    </div>
+    <p class="jv-error__hint" data-jv-error-hint hidden></p>
+    <pre class="jv-error__snippet" data-jv-error-snippet hidden></pre>
+    <p class="jv-error__raw" data-jv-error-raw></p>
+  </div>
+
+  <div class="jv-modal" data-jv-modal hidden role="dialog" aria-modal="true" aria-labelledby="jv-modal-title">
+    <div class="jv-modal__backdrop" data-jv-modal-close></div>
+    <div class="jv-modal__panel" data-lenis-prevent>
+      <div class="jv-modal__header">
+        <h2 id="jv-modal-title" class="jv-modal__title">Kết quả JSON</h2>
+        <button type="button" class="jv-modal__close" data-jv-modal-close aria-label="Đóng toàn màn hình" title="Đóng (Esc)">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="jv-modal__body" data-jv-modal-body>
+        <div class="jv-viewer" data-jv-viewer>
+          <div class="jv-toolbar">
+            <div class="jv-tabs" role="tablist" aria-label="Chế độ hiển thị">
+              <button type="button" class="jv-tab is-active" role="tab" aria-selected="true" data-jv-mode="tree">Dạng cây</button>
+              <button type="button" class="jv-tab" role="tab" aria-selected="false" data-jv-mode="logs">Dạng logs</button>
+            </div>
+
+            <div class="jv-toolbar-right">
+              <div class="jv-action-group" role="group" aria-label="Đóng mở nhánh">
+                <button type="button" class="jv-action-btn" data-jv-expand-all>Mở hết</button>
+                <button type="button" class="jv-action-btn" data-jv-collapse-all>Đóng hết</button>
+              </div>
+
+              <div class="jv-search-bar" data-jv-search-bar>
+                <svg class="jv-search-bar__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input
+                  type="search"
+                  class="jv-search-bar__input"
+                  data-jv-search
+                  placeholder="Tìm khóa hoặc giá trị..."
+                  aria-label="Tìm trong dữ liệu JSON"
+                >
+                <span class="jv-search-bar__count" data-jv-search-count hidden></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="jv-tree" data-jv-tree data-lenis-prevent></div>
+          <div class="jv-console" data-jv-console data-lenis-prevent hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

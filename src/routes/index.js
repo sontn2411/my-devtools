@@ -62,6 +62,25 @@ const TOOLS = [
     href: '/tools/database-connection-tester',
     ctaLabel: 'Dùng ngay',
   },
+  {
+    slug: 'json-viewer',
+    category: 'Công cụ dữ liệu',
+    variant: 'json-viewer',
+    badgeVariant: 'lavender',
+    icon: 'code',
+    showSparkle: false,
+    title: 'Xem & Định dạng JSON',
+    description: 'Xem dạng cây, tìm kiếm và định dạng chuỗi dữ liệu API nhiều cấp.',
+    highlights: [
+      'Tự giải mã chuỗi JSON bị escape từ log',
+      'Xem dạng cây nhiều cấp, copy Path/Value',
+      'Tìm kiếm nhanh & xử lý 100% tại máy',
+    ],
+    image: '/images/featured-json-viewer.jpg',
+    imageAlt: 'Minh họa công cụ Xem và Định dạng JSON',
+    href: '/tools/json-viewer',
+    ctaLabel: 'Dùng ngay',
+  },
 ];
 
 router.get('/', (req, res) => {
@@ -89,6 +108,12 @@ router.get('/tools/:slug', (req, res, next) => {
   return res.render('pages/tool-detail.njk', {
     title: `${tool.title} - My DevTools`,
     tool,
+  });
+});
+
+router.get('/test', (req, res) => {
+  res.render('pages/test.njk', {
+    title: 'Test - My DevTools',
   });
 });
 

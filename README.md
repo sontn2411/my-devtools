@@ -35,7 +35,14 @@
 - Màn hình loading hiển thị **tiến trình thực (`%`)** cho giai đoạn tải model và tách nền.
 - Thanh kéo so sánh **Before / After** (`Compare`, `Cutout`, `Original`), bộ chọn **màu nền xem trước & xuất** (**Trong suốt**, **Trắng**, **Tối**, hoặc **Custom color**) và tải xuống **PNG / WebP**.
 
-### 6. Các trang & route phụ trợ
+### 6. Công cụ Xem & Định dạng JSON (`/tools/json-viewer`)
+
+- Phân tích, định dạng và duyệt dữ liệu JSON lồng nhiều cấp **100% cục bộ trên trình duyệt**, tự động giải mã chuỗi JSON bị escape từ log/API.
+- Khung nhập dạng code editor nhẹ có **cột số dòng**, tô đỏ dòng lỗi, hỗ trợ phím `Tab` (2 khoảng trắng), phím tắt `Ctrl + Enter` để phân tích nhanh, kéo thả tệp `.json`, cùng các nút **Định dạng**, **Thu gọn**, **Sao chép**, **Dữ liệu mẫu**, **Xóa**.
+- Chẩn đoán lỗi cú pháp chi tiết (`Dòng / Cột`, đoạn trích lỗi kèm mũi tên `^`, gợi ý nguyên nhân), nút **Tới chỗ lỗi** và **Thử tự sửa** (dấu nháy đơn, dấu phẩy thừa, khóa thiếu ngoặc kép, `undefined`).
+- Hiển thị kết quả trong **modal toàn màn hình** với 2 chế độ: **Dạng cây** và **Dạng logs** (phong cách `console.log` trên DevTools nền sáng), hỗ trợ **Mở hết / Đóng hết**, **Tìm kiếm** theo khóa hoặc giá trị, và nút sao chép nhanh **Path / Copy** ngay cạnh từng dòng.
+
+### 7. Các trang & route phụ trợ
 
 - **AI Agents (`/ai-agents`)**: Trang giới thiệu & không gian chờ tính năng AI Agents (`views/pages/ai-agents.njk`).
 - **Health Check (`/health`)**: Trả về JSON `{ "status": "ok" }`.
