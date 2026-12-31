@@ -4,11 +4,14 @@ import {
   adminNoStore,
   getAdminPath,
   isAdminConfigured,
+  shouldUseSecureCookie,
 } from '../middleware/adminAuth.js';
 import {
   checkLoginRateLimit,
   clearLoginFailures,
+  parseCookies,
   recordLoginFailure,
+  revokeSession,
   safeEqual,
   signSession,
   verifyPassword,
@@ -49,7 +52,7 @@ router.post('/login', (req, res) => {
     process.env.ADMIN_SESSION_SECRET,
     SESSION_TTL_SEC * 1000
   );
-  const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const secureFlag = shouldUseSecureCookie(req) ? '; Secure' : '';
 
   res.append(
     'Set-Cookie',
@@ -61,7 +64,9 @@ router.post('/login', (req, res) => {
 
 router.post('/logout', (req, res) => {
   const adminPath = getAdminPath();
-  const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const cookies = parseCookies(req.headers.cookie);
+  revokeSession(cookies[ADMIN_SESSION_COOKIE], process.env.ADMIN_SESSION_SECRET);
+  const secureFlag = shouldUseSecureCookie(req) ? '; Secure' : '';
 
   res.append(
     'Set-Cookie',

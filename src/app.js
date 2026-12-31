@@ -25,6 +25,16 @@ const swiperVendorDir = path.join(__dirname, '..', 'node_modules', 'swiper');
 
 const app = express();
 
+const rawTrustProxy = process.env.TRUST_PROXY;
+if (rawTrustProxy !== undefined && rawTrustProxy !== '') {
+  if (rawTrustProxy === 'true') app.set('trust proxy', true);
+  else if (rawTrustProxy === 'false') app.set('trust proxy', false);
+  else if (/^\d+$/.test(rawTrustProxy)) app.set('trust proxy', Number(rawTrustProxy));
+  else app.set('trust proxy', rawTrustProxy);
+} else if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 nunjucks.configure(viewsDir, {
   autoescape: true,
   express: app,

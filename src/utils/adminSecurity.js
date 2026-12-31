@@ -4,6 +4,15 @@ const SCRYPT_KEYLEN = 64;
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_WINDOW_MS = 15 * 60 * 1000;
 const failedLogins = new Map();
+const revokedSessions = new Map();
+
+function pruneRevokedSessions(now = Date.now()) {
+  for (const [jti, exp] of revokedSessions.entries()) {
+    if (exp <= now) {
+      revokedSessions.delete(jti);
+    }
+  }
+}
 
 /**
  * Constant-time UTF-8 string comparison.
@@ -88,6 +97,7 @@ export function generateToken(bytes = 32) {
 export function signSession(username, secret, ttlMs = 12 * 60 * 60 * 1000) {
   const payload = {
     u: username,
+    jti: crypto.randomBytes(16).toString('hex'),
     exp: Date.now() + ttlMs,
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -96,7 +106,7 @@ export function signSession(username, secret, ttlMs = 12 * 60 * 60 * 1000) {
 }
 
 /**
- * Verifies an HMAC-SHA256 signed session token and checks expiration.
+ * Verifies an HMAC-SHA256 signed session token and checks expiration and revocation.
  */
 export function verifySession(token, secret) {
   if (!token || !secret || typeof token !== 'string') {
@@ -115,14 +125,34 @@ export function verifySession(token, secret) {
   }
 
   try {
+    const now = Date.now();
     const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
-    if (!payload?.u || typeof payload.exp !== 'number' || payload.exp <= Date.now()) {
+    if (!payload?.u || typeof payload.exp !== 'number' || payload.exp <= now) {
       return null;
+    }
+    if (payload.jti) {
+      const revokedUntil = revokedSessions.get(payload.jti);
+      if (revokedUntil && revokedUntil > now) {
+        return null;
+      }
     }
     return payload;
   } catch {
     return null;
   }
+}
+
+/**
+ * Revokes an active signed session token server-side until its expiration time.
+ */
+export function revokeSession(token, secret) {
+  const payload = verifySession(token, secret);
+  if (!payload?.jti) {
+    return false;
+  }
+  pruneRevokedSessions();
+  revokedSessions.set(payload.jti, payload.exp);
+  return true;
 }
 
 export function checkLoginRateLimit(ip) {

@@ -22,6 +22,22 @@ export function isAdminConfigured() {
 }
 
 /**
+ * Determines whether admin cookies should carry the Secure attribute.
+ */
+export function shouldUseSecureCookie(req) {
+  const override = String(process.env.COOKIE_SECURE || '').trim().toLowerCase();
+  if (override === 'true') return true;
+  if (override === 'false') return false;
+  if (req?.secure) return true;
+  const forwardedProto = String(req?.headers?.['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  if (forwardedProto === 'https') return true;
+  return process.env.NODE_ENV === 'production';
+}
+
+/**
  * Prevents caching, indexing, and clickjacking on all admin pages.
  */
 export function adminNoStore(req, res, next) {
@@ -41,7 +57,7 @@ export function ensureCsrf(req, res, next) {
   if (!token) {
     token = generateToken(24);
     const adminPath = getAdminPath();
-    const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+    const secureFlag = shouldUseSecureCookie(req) ? '; Secure' : '';
     res.append(
       'Set-Cookie',
       `${ADMIN_CSRF_COOKIE}=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=${adminPath}${secureFlag}`
