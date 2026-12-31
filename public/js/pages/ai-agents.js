@@ -13,6 +13,10 @@
   const formTitleEl = formModal?.querySelector('[data-skill-form-title]');
   const formErrorEl = formModal?.querySelector('[data-skill-form-error]');
   const submitBtn = formModal?.querySelector('[data-skill-submit]');
+  const importBox = formModal?.querySelector('[data-github-import-box]');
+  const importUrlInput = formModal?.querySelector('[data-github-url]');
+  const importBtn = formModal?.querySelector('[data-github-import-btn]');
+  const importStatusEl = formModal?.querySelector('[data-github-import-status]');
 
   const viewModal = document.querySelector('[data-skill-view-modal]');
   const viewCatEl = viewModal?.querySelector('[data-view-category]');
@@ -60,10 +64,29 @@
     if (viewModal) viewModal.hidden = true;
   };
 
+  const setImportStatus = (message = '', type = '') => {
+    if (!importStatusEl) return;
+    importStatusEl.textContent = message;
+    importStatusEl.hidden = !message;
+    importStatusEl.classList.remove('is-success', 'is-error');
+    if (type) {
+      importStatusEl.classList.add(type);
+    }
+  };
+
   const openFormModal = (skill = null) => {
     if (!isAdmin || !formModal || !formEl) return;
     formErrorEl.hidden = true;
     formErrorEl.textContent = '';
+    formEl.classList.remove('is-prefilled');
+
+    if (importBox) {
+      importBox.hidden = Boolean(skill);
+    }
+    if (importUrlInput) {
+      importUrlInput.value = '';
+    }
+    setImportStatus('');
 
     formEl.querySelector('[data-field="id"]').value = skill ? String(skill.id) : '';
     formEl.querySelector('[data-field="name"]').value = skill?.name || '';
@@ -74,8 +97,8 @@
     formEl.querySelector('[data-field="source_url"]').value = skill?.source_url || '';
     formEl.querySelector('[data-field="docs"]').value = skill?.docs || '';
 
-    formTitleEl.textContent = skill ? 'Edit Skill' : 'Add New Skill';
-    submitBtn.textContent = skill ? 'Update Skill' : 'Save Skill';
+    formTitleEl.textContent = skill ? 'Chỉnh sửa skill' : 'Thêm skill';
+    submitBtn.textContent = skill ? 'Cập nhật' : 'Lưu skill';
     formModal.hidden = false;
     formEl.querySelector('[data-field="name"]').focus();
   };
@@ -226,6 +249,7 @@
         const code = document.createElement('code');
         code.className = 'skill-cmd__code';
         code.textContent = skill.install_command;
+        code.title = skill.install_command;
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
@@ -265,6 +289,65 @@
   };
 
   addBtn?.addEventListener('click', () => openFormModal());
+
+  const handleGitHubImport = async () => {
+    if (!isAdmin || !importUrlInput || !importBtn || !formEl) return;
+    const url = importUrlInput.value.trim();
+    if (!url) {
+      setImportStatus('Vui lòng dán link GitHub trước.', 'is-error');
+      importUrlInput.focus();
+      return;
+    }
+
+    formErrorEl.hidden = true;
+    formErrorEl.textContent = '';
+    importBtn.disabled = true;
+    const prevLabel = importBtn.textContent;
+    importBtn.textContent = 'Đang lấy...';
+    setImportStatus('Đang đọc tài liệu từ GitHub...');
+
+    try {
+      const res = await fetch('/api/ai-agents/skills/import-github', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setImportStatus(data.error || 'Không thể phân tích link GitHub.', 'is-error');
+        return;
+      }
+
+      const skill = data.skill || {};
+      formEl.querySelector('[data-field="name"]').value = skill.name || '';
+      formEl.querySelector('[data-field="category"]').value = skill.category || 'Coding';
+      formEl.querySelector('[data-field="summary"]').value = skill.summary || '';
+      formEl.querySelector('[data-field="install_command"]').value = skill.install_command || '';
+      formEl.querySelector('[data-field="tags"]').value = skill.tags || '';
+      formEl.querySelector('[data-field="source_url"]').value = skill.source_url || url;
+      formEl.querySelector('[data-field="docs"]').value = skill.docs || '';
+      formEl.classList.add('is-prefilled');
+      window.setTimeout(() => formEl.classList.remove('is-prefilled'), 1100);
+
+      setImportStatus(
+        data.note || 'Đã điền dữ liệu xem trước vào form bên dưới. Hãy kiểm tra và bấm Save Skill.',
+        'is-success'
+      );
+    } catch {
+      setImportStatus('Lỗi kết nối khi phân tích link GitHub.', 'is-error');
+    } finally {
+      importBtn.disabled = false;
+      importBtn.textContent = prevLabel;
+    }
+  };
+
+  importBtn?.addEventListener('click', handleGitHubImport);
+  importUrlInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleGitHubImport();
+    }
+  });
 
   document.querySelectorAll('[data-modal-close]').forEach((el) => {
     el.addEventListener('click', closeModals);

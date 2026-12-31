@@ -66,6 +66,103 @@
   </nav>
 
   <div class="site-header__actions">
+    <div class="seasonal-control" data-seasonal-control>
+      <button
+        type="button"
+        class="seasonal-trigger"
+        data-seasonal-trigger
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-label="Seasonal theme"
+        title="Seasonal theme"
+      >
+        <span class="seasonal-trigger__icon" data-seasonal-icon aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="seasonal-popover" data-seasonal-popover hidden role="menu" aria-label="Seasonal theme selector">
+        <div class="seasonal-popover__head">
+          <span class="seasonal-popover__title">Seasonal</span>
+          <div class="seasonal-mode-switch" role="group" aria-label="Effect mode">
+            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="auto">Auto</button>
+            <button type="button" class="seasonal-mode-btn" role="menuitemradio" aria-checked="false" data-seasonal-option="off">Off</button>
+          </div>
+        </div>
+
+        <div class="seasonal-grid">
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="spring">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0-4.5c1.7 0 2.8 1.5 2.2 3.1a2.8 2.8 0 0 1 3.5 3.5c1.6-.6 3.1.5 3.1 2.2s-1.5 2.8-3.1 2.2a2.8 2.8 0 0 1-3.5 3.5c.6 1.6-.5 3.1-2.2 3.1s-2.8-1.5-2.2-3.1a2.8 2.8 0 0 1-3.5-3.5c-1.6.6-3.1-.5-3.1-2.2s1.5-2.8 3.1-2.2A2.8 2.8 0 0 1 9.8 6.1C9.2 4.5 10.3 3 12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span>Spring</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="summer">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Summer</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="autumn">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l2.2 4.2 4.3-1.2-1.8 4 3.3 2.5-4.3 1.3.7 3.7L12 15.5l-4.4 2 .7-3.7L4 12.5 7.3 10l-1.8-4 4.3 1.2L12 3Zm0 12.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Autumn</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="winter">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9.5 5.5L12 7.5l2.5-2M9.5 18.5L12 16.5l2.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Winter</span>
+          </button>
+        </div>
+
+        <div class="seasonal-divider" aria-hidden="true"></div>
+
+        <div class="seasonal-grid">
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="lunar-new-year">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="4" width="12" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M6 9.5c3.5 2.5 8.5 2.5 12 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="12" cy="14" r="1.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <span>Lunar New Year</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="christmas">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.5l5.5 6.5h-3l4 5h-3.2l3.7 4H5l3.7-4H5.5l4-5h-3L12 3.5Zm0 15.5v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Christmas</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="halloween">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 6c-4.4 0-7.5 2.8-7.5 6.8 0 3.7 3 6.2 7.5 6.2s7.5-2.5 7.5-6.2C19.5 8.8 16.4 6 12 6Z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 6V3.5c0-.6.5-1 1.2-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8.8 11.5l1.4 1.2m4-1.2l-1.4 1.2M9 15.5c1.8 1 4.2 1 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>Halloween</span>
+          </button>
+
+          <button type="button" class="seasonal-option" role="menuitemradio" aria-checked="false" data-seasonal-option="valentine">
+            <svg class="seasonal-option__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20s-7-4.5-7-10.2A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7 3c0 5.7-7 10.2-7 10.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <span>Valentine</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <button
       type="button"
       class="site-header__user-btn{% if isAdmin %} is-authenticated{% endif %}"

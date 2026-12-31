@@ -98,79 +98,109 @@
 {% if isAdmin %}
 <div class="skills-modal" data-skill-form-modal hidden role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
   <div class="skills-modal__backdrop" data-modal-close></div>
-  <div class="skills-modal__panel">
-    <div class="skills-modal__header">
-      <h2 id="skill-modal-title" class="skills-modal__title" data-skill-form-title>Add New Skill</h2>
-      <button type="button" class="skills-modal__close" data-modal-close aria-label="Close modal">
+  <div class="skills-modal__panel skills-modal__panel--composer">
+    <div class="skills-modal__header skills-composer__header">
+      <h2 id="skill-modal-title" class="skills-modal__title" data-skill-form-title>Thêm skill</h2>
+      <button type="button" class="skills-modal__close" data-modal-close aria-label="Đóng">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
 
-    <div class="skills-alert" data-skill-form-error hidden role="alert"></div>
+    <div class="skills-composer__body" data-lenis-prevent>
+      <div class="skills-alert" data-skill-form-error hidden role="alert"></div>
 
-    <form class="skills-form" data-skill-form>
-      <input type="hidden" name="id" data-field="id">
+      <section class="skills-import-box" data-github-import-box aria-label="Lấy thông tin từ GitHub">
+        <div class="skills-import-bar">
+          <span class="skills-import-bar__icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 1.67a8.33 8.33 0 0 0-2.63 16.24c.42.08.57-.18.57-.4v-1.4c-2.31.5-2.8-1.12-2.8-1.12-.38-.96-.92-1.21-.92-1.21-.76-.52.06-.51.06-.51.84.06 1.28.86 1.28.86.74 1.27 1.95.9 2.43.69.08-.54.29-.9.53-1.11-1.84-.21-3.78-.92-3.78-4.1 0-.91.32-1.65.86-2.23-.09-.21-.37-1.06.08-2.2 0 0 .7-.23 2.29.85a7.95 7.95 0 0 1 4.16 0c1.59-1.08 2.29-.85 2.29-.85.45 1.14.17 1.99.08 2.2.53.58.86 1.32.86 2.23 0 3.19-1.94 3.89-3.79 4.1.3.26.57.77.57 1.55v2.3c0 .22.15.48.57.4A8.33 8.33 0 0 0 10 1.67Z" clip-rule="evenodd"/>
+            </svg>
+          </span>
+          <input
+            class="skills-import-bar__input"
+            type="url"
+            data-github-url
+            placeholder="Dán link GitHub để tự điền thông tin..."
+            aria-label="Link GitHub"
+          >
+          <button type="button" class="skills-import-bar__btn" data-github-import-btn>
+            Lấy từ GitHub
+          </button>
+        </div>
+        <p class="skills-import-box__status" data-github-import-status hidden></p>
+      </section>
 
-      <div class="skills-form__row">
-        <label class="skills-field">
-          <span class="skills-field__label">Skill Name *</span>
-          <input class="skills-field__input" type="text" name="name" data-field="name" required maxlength="160" placeholder="e.g. Systematic Debugging">
-        </label>
+      <form id="skill-composer-form" class="skills-form skills-composer__grid" data-skill-form>
+        <input type="hidden" name="id" data-field="id">
 
-        <label class="skills-field">
-          <span class="skills-field__label">Category</span>
-          <input class="skills-field__input" type="text" name="category" data-field="category" list="skill-category-list" maxlength="80" placeholder="Coding">
-          <datalist id="skill-category-list">
-            <option value="Coding"></option>
-            <option value="Design"></option>
-            <option value="DevOps"></option>
-            <option value="Research"></option>
-            <option value="General"></option>
-          </datalist>
-        </label>
-      </div>
+        <div class="skills-composer__col-meta">
+          <div class="skills-form__row">
+            <label class="skills-field">
+              <span class="skills-field__label">Tên skill *</span>
+              <input class="skills-field__input" type="text" name="name" data-field="name" required maxlength="160" placeholder="Systematic Debugging">
+            </label>
 
-      <label class="skills-field">
-        <span class="skills-field__label">Short Summary</span>
-        <input class="skills-field__input" type="text" name="summary" data-field="summary" maxlength="400" placeholder="Brief description of what this skill does">
-      </label>
+            <label class="skills-field">
+              <span class="skills-field__label">Danh mục</span>
+              <input class="skills-field__input" type="text" name="category" data-field="category" list="skill-category-list" maxlength="80" placeholder="Coding">
+              <datalist id="skill-category-list">
+                <option value="Coding"></option>
+                <option value="Design"></option>
+                <option value="DevOps"></option>
+                <option value="Research"></option>
+                <option value="General"></option>
+              </datalist>
+            </label>
+          </div>
 
-      <label class="skills-field">
-        <span class="skills-field__label">Run / Install Command</span>
-        <input class="skills-field__input skills-field__input--mono" type="text" name="install_command" data-field="install_command" maxlength="500" placeholder="e.g. npx skills add vercel-labs/agent-skills">
-      </label>
+          <label class="skills-field">
+            <span class="skills-field__label">Mô tả ngắn</span>
+            <input class="skills-field__input" type="text" name="summary" data-field="summary" maxlength="400" placeholder="Tóm tắt ngắn gọn công dụng của skill">
+          </label>
 
-      <div class="skills-form__row">
-        <label class="skills-field">
-          <span class="skills-field__label">Tags (comma separated)</span>
-          <input class="skills-field__input" type="text" name="tags" data-field="tags" maxlength="255" placeholder="debug, workflow, cli">
-        </label>
+          <label class="skills-field">
+            <span class="skills-field__label">Lệnh chạy</span>
+            <div class="skills-cmd-input">
+              <span class="skills-cmd-input__prefix" aria-hidden="true">$</span>
+              <input class="skills-cmd-input__field" type="text" name="install_command" data-field="install_command" maxlength="500" placeholder="npx skills add owner/repo">
+            </div>
+          </label>
 
-        <label class="skills-field">
-          <span class="skills-field__label">Source URL</span>
-          <input class="skills-field__input" type="url" name="source_url" data-field="source_url" maxlength="500" placeholder="https://github.com/...">
-        </label>
-      </div>
+          <div class="skills-form__row">
+            <label class="skills-field">
+              <span class="skills-field__label">Tags</span>
+              <input class="skills-field__input" type="text" name="tags" data-field="tags" maxlength="255" placeholder="debug, cli, workflow">
+            </label>
 
-      <label class="skills-field">
-        <span class="skills-field__label">Docs / Notes / Prompt Instructions</span>
-        <textarea class="skills-field__textarea" name="docs" data-field="docs" rows="7" maxlength="50000" placeholder="Paste skill documentation, usage steps, flags, or notes..."></textarea>
-      </label>
+            <label class="skills-field">
+              <span class="skills-field__label">Link nguồn</span>
+              <input class="skills-field__input" type="url" name="source_url" data-field="source_url" maxlength="500" placeholder="https://github.com/...">
+            </label>
+          </div>
+        </div>
 
-      <div class="skills-form__actions">
-        <button type="button" class="skills-btn skills-btn--ghost" data-modal-close>Cancel</button>
-        <button type="submit" class="skills-btn skills-btn--primary" data-skill-submit>Save Skill</button>
-      </div>
-    </form>
+        <div class="skills-composer__col-docs">
+          <label class="skills-field skills-field--fill">
+            <span class="skills-field__label">Hướng dẫn (Docs)</span>
+            <textarea class="skills-field__textarea skills-field__textarea--docs" name="docs" data-field="docs" maxlength="50000" placeholder="Hướng dẫn cài đặt, cách dùng hoặc ghi chú..."></textarea>
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <div class="skills-composer__footer">
+      <button type="button" class="skills-btn skills-btn--ghost" data-modal-close>Hủy</button>
+      <button type="submit" form="skill-composer-form" class="skills-btn skills-btn--primary" data-skill-submit>Lưu skill</button>
+    </div>
   </div>
 </div>
 {% endif %}
 
 <div class="skills-modal" data-skill-view-modal hidden role="dialog" aria-modal="true" aria-labelledby="skill-view-title">
   <div class="skills-modal__backdrop" data-modal-close></div>
-  <div class="skills-modal__panel skills-modal__panel--wide">
+  <div class="skills-modal__panel skills-modal__panel--wide" data-lenis-prevent>
     <div class="skills-modal__header">
       <div>
         <span class="skill-card__category" data-view-category></span>

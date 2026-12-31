@@ -1,0 +1,289 @@
+.seasonal-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.seasonal-atmosphere {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease, background 0.45s ease;
+}
+
+.seasonal-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-hero__cat-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cat-season {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+html[data-seasonal-theme='spring'] .cat-season--spring,
+html[data-seasonal-theme='summer'] .cat-season--summer,
+html[data-seasonal-theme='autumn'] .cat-season--autumn,
+html[data-seasonal-theme='winter'] .cat-season--winter,
+html[data-seasonal-theme='christmas'] .cat-season--winter,
+html[data-seasonal-theme='lunar-new-year'] .cat-season--lunar-new-year,
+html[data-seasonal-theme='halloween'] .cat-season--halloween,
+html[data-seasonal-theme='valentine'] .cat-season--valentine {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+body.page-tool-detail .seasonal-ambient-canvas {
+  opacity: 0.45;
+}
+
+html[data-seasonal-theme='spring'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 18% 12%, rgba(251, 207, 232, 0.24), transparent 55%);
+}
+
+html[data-seasonal-theme='summer'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 82% 10%, rgba(186, 230, 253, 0.26), transparent 55%);
+}
+
+html[data-seasonal-theme='autumn'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 20% 15%, rgba(253, 186, 116, 0.22), transparent 58%);
+}
+
+html[data-seasonal-theme='winter'] .seasonal-atmosphere,
+html[data-seasonal-theme='christmas'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 80% 12%, rgba(224, 242, 254, 0.25), transparent 58%);
+}
+
+html[data-seasonal-theme='lunar-new-year'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 15% 15%, rgba(254, 205, 211, 0.24), transparent 55%);
+}
+
+html[data-seasonal-theme='halloween'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.24), transparent 55%);
+}
+
+html[data-seasonal-theme='valentine'] .seasonal-atmosphere {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 10%, rgba(251, 207, 232, 0.26), transparent 58%);
+}
+
+.site-header__actions {
+  gap: 0.55rem;
+}
+
+.seasonal-control {
+  position: relative;
+}
+
+.seasonal-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(91, 62, 200, 0.08);
+  color: #5c5775;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seasonal-trigger__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seasonal-trigger__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.seasonal-trigger:hover {
+  background: rgba(255, 255, 255, 0.94);
+  color: #6c44eb;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(108, 68, 235, 0.16);
+}
+
+.seasonal-trigger:focus-visible {
+  outline: 2px solid #6c44eb;
+  outline-offset: 2px;
+}
+
+.seasonal-popover[hidden] {
+  display: none;
+}
+
+@keyframes seasonalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.seasonal-popover {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  width: min(292px, calc(100vw - 24px));
+  padding: 0.75rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(108, 68, 235, 0.15);
+  box-shadow: 0 18px 42px rgba(24, 18, 56, 0.16);
+  z-index: 80;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  animation: seasonalPopIn 0.18s ease-out;
+}
+
+.seasonal-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.1rem 0.2rem 0.25rem;
+}
+
+.seasonal-popover__title {
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #181238;
+}
+
+.seasonal-mode-switch {
+  display: inline-flex;
+  padding: 0.18rem;
+  border-radius: 999px;
+  background: #f3f0fc;
+  gap: 0.15rem;
+}
+
+.seasonal-mode-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5c5775;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.seasonal-mode-btn:hover {
+  color: #181238;
+}
+
+.seasonal-mode-btn.is-active {
+  background: #ffffff;
+  color: #6c44eb;
+  box-shadow: 0 2px 6px rgba(24, 18, 56, 0.08);
+}
+
+.seasonal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.seasonal-divider {
+  height: 1px;
+  background: #efecf7;
+}
+
+.seasonal-option {
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0.46rem 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #3a3454;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.seasonal-option:hover {
+  background: #f5f2ff;
+  color: #4c32a8;
+}
+
+.seasonal-option.is-active {
+  background: #181238;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.seasonal-option__svg {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .seasonal-trigger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .seasonal-popover {
+    right: -46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-atmosphere,
+  .seasonal-trigger,
+  .seasonal-popover,
+  .seasonal-mode-btn,
+  .seasonal-option,
+  .cat-season {
+    animation: none;
+    transition: none;
+  }
+}

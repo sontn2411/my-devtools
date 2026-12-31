@@ -1,6 +1,10 @@
 import { Router } from 'express';
 import { getAdminSession, requireAdminApiAuth } from '../middleware/adminAuth.js';
 import {
+  GitHubImportError,
+  importSkillFromGitHub,
+} from '../services/githubSkillImportService.js';
+import {
   createSkill,
   deleteSkill,
   listSkills,
@@ -48,6 +52,27 @@ router.get('/api/ai-agents/skills', async (req, res) => {
   } catch (err) {
     console.error('[AI Agents] GET /skills failed:', err.message);
     return res.status(500).json({ error: 'Failed to load skills.' });
+  }
+});
+
+router.post('/api/ai-agents/skills/import-github', requireAdminApiAuth, async (req, res) => {
+  try {
+    const imported = await importSkillFromGitHub(req.body?.url);
+    const { value, error } = validateSkillInput(imported.skill);
+    if (error) {
+      return res.status(400).json({ error });
+    }
+    return res.json({
+      skill: value,
+      mode: imported.mode,
+      note: imported.note,
+    });
+  } catch (err) {
+    if (err instanceof GitHubImportError) {
+      return res.status(err.statusCode).json({ error: err.message });
+    }
+    console.error('[AI Agents] POST /skills/import-github failed:', err.message);
+    return res.status(502).json({ error: 'Không thể đọc dữ liệu từ GitHub lúc này.' });
   }
 });
 

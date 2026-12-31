@@ -19,6 +19,7 @@ const gwrVendorDir = path.join(
   'gemini-watermark-remover',
   'src'
 );
+const lenisVendorDir = path.join(__dirname, '..', 'node_modules', 'lenis', 'dist');
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(publicDir));
 app.use('/vendor/gemini-watermark-remover', express.static(gwrVendorDir));
+app.use('/vendor/lenis', express.static(lenisVendorDir));
 
 app.use((req, res, next) => {
   const adminSession = getAdminSession(req);

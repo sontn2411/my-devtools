@@ -8,19 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/vendor/lenis/lenis.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/components/header.css">
+  <link rel="stylesheet" href="/css/components/seasonal.css">
   <link rel="stylesheet" href="/css/components/footer.css">
   <link rel="stylesheet" href="/css/components/page-loader.css">
   {% block styles %}{% endblock %}
 </head>
 <body{% block bodyAttrs %}{% endblock %}>
   {% include "components/header.njk" %}
+  {% include "components/seasonal-ambient.njk" %}
   {% block content %}{% endblock %}
   {% include "components/footer.njk" %}
   {% include "components/page-loader.njk" %}
   {% include "components/auth-modal.njk" %}
   <script src="/js/header-nav.js" defer></script>
+  <script src="/vendor/lenis/lenis.min.js" defer></script>
+  <script src="/js/smooth-scroll.js" defer></script>
+  <script src="/js/seasonal/seasonal-config.js" defer></script>
+  <script src="/js/seasonal/seasonal-engine.js" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
